@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Design tokens (single source of truth — mirrored in tailwind.config.ts)
+--------------------------------------------------------------------------- */
+:root {
+  --base: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --line: #e6e9ee;
+  --line-strong: #d5dae2;
+  --brand: #013f9f;
+  --brand-hover: #0a4fc4;
+  --danger: #e13d3d;
+  --ink: #0b0f19;
+  --ink-muted: #5a6472;
+  --ink-faint: #8a93a3;
+  --radius-card: 16px;
+  --radius-control: 10px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--base);
+    color: var(--ink);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui,
+      -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 30%, transparent);
+    color: var(--ink);
+  }
+
+  /* Accessible, always-visible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Consistent focus ring for form controls */
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Faint grid background */
+  .bg-grid {
+    background-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.04) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Faint dot pattern */
+  .bg-dots {
+    background-image: radial-gradient(
+      rgba(0, 0, 0, 0.06) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* Radial accent glow (hero) */
+  .glow-hero {
+    background:
+      radial-gradient(
+        60% 55% at 50% 0%,
+        rgba(1, 63, 159, 0.1),
+        transparent 70%
+      ),
+      radial-gradient(
+        40% 40% at 85% 15%,
+        rgba(1, 63, 159, 0.06),
+        transparent 70%
+      );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Respect reduced-motion globally for CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
