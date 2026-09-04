@@ -35,7 +35,7 @@ export const nav = {
     { label: "Contact", href: "/contact" },
     { label: "FAQ", href: "/faq" },
   ] satisfies NavLink[],
-  cta: { label: "Get Started", href: "/sign" },
+  cta: { label: "Get Started", href: "/register" },
 } as const;
 
 /* ------------------------------------------------------------------ hero */
@@ -44,7 +44,7 @@ export const hero = {
   title: "Trade Smarter. Move Faster.",
   subtitle:
     "A new standard in crypto and multi-market trading. Advanced security, transparent fees, AI-driven insights, and an interface that stays out of your way.",
-  cta: { label: "Start trading — 350 CAD min.", href: "/sign" },
+  cta: { label: "Start trading — 350 CAD min.", href: "/register" },
   // Benefit checklist shown under the hero CTA (verbatim feature titles).
   points: [
     "Bank-Grade Security",
@@ -98,7 +98,7 @@ export const platform = {
     "Portfolio & P/L At A Glance",
     "Secure Account Dashboard",
   ],
-  cta: { label: "Try the platform", href: "/sign" },
+  cta: { label: "Try the platform", href: "/register" },
 } as const;
 
 /* ------------------------------------------------------------ features */
@@ -167,7 +167,7 @@ export const markets = {
     "Clean Interface",
     "Portfolio & P/L At A Glance",
   ],
-  cta: { label: "Get market access", href: "/sign" },
+  cta: { label: "Get market access", href: "/register" },
   widgetLabel: "MARKETS · LIVE",
   tickers: [
     {
@@ -234,7 +234,7 @@ export const steps = {
       body: "Enter the market with live charts, tools, and support whenever you need it.",
     },
   ] satisfies Step[],
-  cta: { label: "Open account now", href: "/sign" },
+  cta: { label: "Open account now", href: "/register" },
 } as const;
 
 /* -------------------------------------------------------- funding / pay */
@@ -509,7 +509,7 @@ export const productPage = {
       body: "Guided tutorials and market explainers for beginners and intermediate traders alike.",
     },
   ],
-  cta: { label: "Try Cevsterflax free", href: "/sign" },
+  cta: { label: "Try Cevsterflax free", href: "/register" },
 } as const;
 
 /* -------------------------------------------------------- offer page */
@@ -536,8 +536,8 @@ export const offerPage = {
   },
 } as const;
 
-/* -------------------------------------------------------- sign page */
-export const signPage = {
+/* ----------------------------------------------------- register page */
+export const registerPage = {
   eyebrow: "Get started",
   title: "Open Your Trading Account",
   subtitle: "Join thousands of traders. Minimum deposit 350 CAD.",
@@ -568,7 +568,7 @@ export const contactPage = {
     title: "Ready To Start?",
     body: "Open an account in minutes — no call required.",
     label: "Create account",
-    href: "/sign",
+    href: "/register",
   },
 } as const;
 

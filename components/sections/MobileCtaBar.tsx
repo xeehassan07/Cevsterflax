@@ -39,7 +39,7 @@ export default function MobileCtaBar() {
           <p className="flex-1 truncate text-small text-ink-muted">
             {hero.form.heading}
           </p>
-          <Button href="/sign" size="md">
+          <Button href="/register" size="md">
             {hero.form.button}
           </Button>
           <button

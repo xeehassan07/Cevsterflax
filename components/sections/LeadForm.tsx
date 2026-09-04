@@ -7,14 +7,14 @@ import {
   type FieldErrors,
   type LeadInput,
 } from "@/lib/validation";
-import { form, hero, finalCta, signPage, offerPage } from "@/lib/content";
+import { form, hero, finalCta, registerPage, offerPage } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import PaymentBadges from "@/components/ui/PaymentBadges";
 
 type LeadFormProps = {
-  source: "hero" | "cta_band" | "sign" | "offer";
+  source: "hero" | "cta_band" | "register" | "offer";
   className?: string;
 };
 
@@ -60,8 +60,8 @@ export default function LeadForm({ source, className }: LeadFormProps) {
   const copy =
     source === "hero"
       ? hero.form
-      : source === "sign"
-        ? signPage.form
+      : source === "register"
+        ? registerPage.form
         : source === "offer"
           ? offerPage.form
           : finalCta.form;
