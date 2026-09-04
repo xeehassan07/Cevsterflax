@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
 import {
   validateField,
   type FieldErrors,
@@ -18,7 +19,7 @@ type LeadFormProps = {
   className?: string;
 };
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "error";
 
 const MIN_SUBMIT_MS = 2000;
 
@@ -65,6 +66,7 @@ export default function LeadForm({ source, className }: LeadFormProps) {
         : source === "offer"
           ? offerPage.form
           : finalCta.form;
+  const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
   const [formError, setFormError] = useState<string | null>(null);
   const [values, setValues] = useState<LeadInput>(INITIAL);
@@ -166,7 +168,7 @@ export default function LeadForm({ source, className }: LeadFormProps) {
       const data = await res.json();
 
       if (data?.ok) {
-        setStatus("success");
+        router.replace("/thank-you");
       } else {
         setStatus("error");
         setFormError(data?.error ?? form.errors.submitFailed);
@@ -176,26 +178,6 @@ export default function LeadForm({ source, className }: LeadFormProps) {
       setFormError(form.errors.submitFailed);
     }
   };
-
-  if (status === "success") {
-    return (
-      <div
-        className={cn(
-          "flex flex-col items-center justify-center gap-4 rounded-card border border-line bg-surface px-6 py-12 text-center",
-          className,
-        )}
-        role="status"
-      >
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-brand/15 text-brand">
-          <CheckCircle2 className="h-8 w-8" aria-hidden />
-        </span>
-        <div className="flex flex-col gap-2">
-          <p className="text-h3 text-ink">{copy.successTitle}</p>
-          <p className="text-body text-ink-muted">{copy.successBody}</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <form

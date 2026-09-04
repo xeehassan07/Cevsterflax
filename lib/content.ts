@@ -550,6 +550,15 @@ export const registerPage = {
   },
 } as const;
 
+/* --------------------------------------------------- thank-you page */
+export const thankYouPage = {
+  eyebrow: "Request Received",
+  title: "Thank You",
+  subtitle:
+    "Your request with Cevsterflax has been received. Please wait for a call from our manager.",
+  cta: { label: "Back to home", href: "/" },
+} as const;
+
 /* ----------------------------------------------------- contact page */
 export const contactPage = {
   eyebrow: "Contact",

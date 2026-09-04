@@ -44,23 +44,20 @@ export async function POST(request: Request) {
 
   const lead = parsed.data;
 
-  const endpoint = process.env.CRM_ENDPOINT;
-  const apiKey = process.env.CRM_API_KEY;
-
-  if (!endpoint) {
-    // Dev fallback: log a redacted lead and pretend success.
-    console.log("[lead] CRM_ENDPOINT not set — lead captured locally:", maskLead(lead));
-    return NextResponse.json({ ok: true });
-  }
+  // Lead-capture endpoint (form-encoded POST). Override via CRM_ENDPOINT env var.
+  const endpoint =
+    process.env.CRM_ENDPOINT ?? "https://quantryxtech.com/homeMailAction.php";
 
   try {
+    const formBody = new URLSearchParams();
+    for (const [key, value] of Object.entries(lead)) {
+      if (typeof value === "string") formBody.append(key, value);
+    }
+
     const res = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
-      },
-      body: JSON.stringify(lead),
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formBody.toString(),
       signal: AbortSignal.timeout(8000),
     });
 
