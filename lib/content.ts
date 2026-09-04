@@ -7,9 +7,9 @@
 
 /* ------------------------------------------------------------------ meta */
 export const site = {
-  url: "https://cevsterflax.com/",
+  url: "https://cevsterflax-ai.com/",
   name: "Cevsterflax",
-  email: "support@cevsterflax.com",
+  email: "support@cevsterflax-ai.com",
 } as const;
 
 export const meta = {
@@ -20,8 +20,8 @@ export const meta = {
   ogDescription:
     "Trade crypto, forex, and global markets with Cevsterflax. Real-time analytics, AI-assisted signals, and a platform built for speed and clarity.",
   ogImage:
-    "https://cevsterflax.com/static/img/platform/cevsterflax-trading-platform-mobile.png",
-  canonical: "https://cevsterflax.com/",
+    "https://cevsterflax-ai.com/static/img/platform/cevsterflax-trading-platform-mobile.png",
+  canonical: "https://cevsterflax-ai.com/",
 } as const;
 
 /* ------------------------------------------------------------------- nav */
@@ -644,7 +644,7 @@ export const privacyPage: {
     },
     {
       heading: "Contact",
-      body: "Questions about this policy? Email support@cevsterflax.com",
+      body: "Questions about this policy? Email support@cevsterflax-ai.com",
     },
   ],
 };
@@ -682,7 +682,7 @@ export const termsPage: {
     },
     {
       heading: "Contact",
-      body: "support@cevsterflax.com",
+      body: "support@cevsterflax-ai.com",
     },
   ],
 };

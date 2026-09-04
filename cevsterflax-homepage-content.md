@@ -1,6 +1,6 @@
 # Cevsterflax — Homepage Content Extract
 
-**URL:** https://cevsterflax.com/
+**URL:** https://cevsterflax-ai.com/
 **Extracted:** 3 September 2026
 **Order:** Exactly as the sections appear on the page, top to bottom.
 
@@ -12,23 +12,23 @@
 - **Meta description:** Trade crypto, forex, and global markets with Cevsterflax. Real-time analytics, AI-assisted signals, and a platform built for speed and clarity.
 - **og:title:** Cevsterflax | AI-Powered Trading Platform
 - **og:description:** Trade crypto, forex, and global markets with Cevsterflax. Real-time analytics, AI-assisted signals, and a platform built for speed and clarity.
-- **og:image:** https://cevsterflax.com/static/img/platform/cevsterflax-trading-platform-mobile.png
-- **Canonical:** https://cevsterflax.com/
-- **Favicon / logo:** https://cevsterflax.com/static/img/logo.svg
+- **og:image:** https://cevsterflax-ai.com/static/img/platform/cevsterflax-trading-platform-mobile.png
+- **Canonical:** https://cevsterflax-ai.com/
+- **Favicon / logo:** https://cevsterflax-ai.com/static/img/logo.svg
 
 ---
 
 ## SECTION 1 — Header / Navigation
 `<header class="site-header">`
 
-**Logo (link):** Cevsterflax → https://cevsterflax.com/
+**Logo (link):** Cevsterflax → https://cevsterflax-ai.com/
 *(logo is an inline SVG + wordmark)*
 
 **Nav links:**
 
 | Label | Href |
 |---|---|
-| Home | https://cevsterflax.com/ |
+| Home | https://cevsterflax-ai.com/ |
 | Product | product.php |
 | Offer | offer.php |
 | Contact | contacts.php |
@@ -361,13 +361,13 @@
 ## SECTION 15 — Footer
 `<footer class="site-footer">`
 
-**Logo (link):** Cevsterflax → https://cevsterflax.com/
+**Logo (link):** Cevsterflax → https://cevsterflax-ai.com/
 
 **Links:**
 
 | Label | Href |
 |---|---|
-| Home | https://cevsterflax.com/ |
+| Home | https://cevsterflax-ai.com/ |
 | Product | product.php |
 | Offer | offer.php |
 | Contact | contacts.php |
@@ -379,7 +379,7 @@
 
 **p (copyright):** © 2026 Cevsterflax. All rights reserved.
 
-**a (email):** support@cevsterflax.com → mailto:support@cevsterflax.com
+**a (email):** support@cevsterflax-ai.com → mailto:support@cevsterflax-ai.com
 
 ---
 
@@ -391,23 +391,23 @@
 
 | # | File | Alt text | Size |
 |---|---|---|---|
-| 1 | https://cevsterflax.com/static/img/logo.svg | (favicon / logo) | SVG |
-| 2 | https://cevsterflax.com/static/img/payments/visa.svg | Visa — accepted payment method on Cevsterflax | 150×150 |
-| 3 | https://cevsterflax.com/static/img/payments/mastercard.svg | Mastercard — accepted payment method on Cevsterflax | 150×150 |
-| 4 | https://cevsterflax.com/static/img/payments/paypal.svg | PayPal — accepted payment method on Cevsterflax | 150×150 |
-| 5 | https://cevsterflax.com/static/img/payments/applepay.svg | Apple Pay — accepted payment method on Cevsterflax | 150×150 |
-| 6 | https://cevsterflax.com/static/img/payments/googlepay.svg | Google Pay — accepted payment method on Cevsterflax | 150×150 |
-| 7 | https://cevsterflax.com/static/img/payments/banktransfer.svg | Bank transfer and SEPA — accepted on Cevsterflax | 150×150 |
-| 8 | https://cevsterflax.com/static/img/payments/ssl-secured.svg | 256-bit SSL encryption — secure data transfer on Cevsterflax | 48×48 |
-| 9 | https://cevsterflax.com/static/img/platform/cevsterflax-trading-platform-mobile.png | Cevsterflax trading platform on mobile — live BTC/USDT chart, order book, and buy/sell interface | 494×968 |
-| 10 | https://cevsterflax.com/static/img/partners/partner-1.svg | Coinbase — technology infrastructure partner | SVG |
-| 11 | https://cevsterflax.com/static/img/partners/partner-2.svg | TradingView — market data partner | SVG |
-| 12 | https://cevsterflax.com/static/img/partners/partner-3.svg | MetaTrader — trading platform partner | SVG |
-| 13 | https://cevsterflax.com/static/img/partners/partner-4.svg | Visa — payment processing partner | SVG |
-| 14 | https://cevsterflax.com/static/img/partners/partner-5.svg | Mastercard — payment processing partner | SVG |
-| 15 | https://cevsterflax.com/static/img/partners/partner-6.svg | PayPal — payment processing partner | SVG |
-| 16 | https://cevsterflax.com/static/img/partners/partner-7.svg | Global banking network partner | SVG |
-| 17 | https://cevsterflax.com/static/img/partners/partner-8.svg | Financial security compliance partner | SVG |
+| 1 | https://cevsterflax-ai.com/static/img/logo.svg | (favicon / logo) | SVG |
+| 2 | https://cevsterflax-ai.com/static/img/payments/visa.svg | Visa — accepted payment method on Cevsterflax | 150×150 |
+| 3 | https://cevsterflax-ai.com/static/img/payments/mastercard.svg | Mastercard — accepted payment method on Cevsterflax | 150×150 |
+| 4 | https://cevsterflax-ai.com/static/img/payments/paypal.svg | PayPal — accepted payment method on Cevsterflax | 150×150 |
+| 5 | https://cevsterflax-ai.com/static/img/payments/applepay.svg | Apple Pay — accepted payment method on Cevsterflax | 150×150 |
+| 6 | https://cevsterflax-ai.com/static/img/payments/googlepay.svg | Google Pay — accepted payment method on Cevsterflax | 150×150 |
+| 7 | https://cevsterflax-ai.com/static/img/payments/banktransfer.svg | Bank transfer and SEPA — accepted on Cevsterflax | 150×150 |
+| 8 | https://cevsterflax-ai.com/static/img/payments/ssl-secured.svg | 256-bit SSL encryption — secure data transfer on Cevsterflax | 48×48 |
+| 9 | https://cevsterflax-ai.com/static/img/platform/cevsterflax-trading-platform-mobile.png | Cevsterflax trading platform on mobile — live BTC/USDT chart, order book, and buy/sell interface | 494×968 |
+| 10 | https://cevsterflax-ai.com/static/img/partners/partner-1.svg | Coinbase — technology infrastructure partner | SVG |
+| 11 | https://cevsterflax-ai.com/static/img/partners/partner-2.svg | TradingView — market data partner | SVG |
+| 12 | https://cevsterflax-ai.com/static/img/partners/partner-3.svg | MetaTrader — trading platform partner | SVG |
+| 13 | https://cevsterflax-ai.com/static/img/partners/partner-4.svg | Visa — payment processing partner | SVG |
+| 14 | https://cevsterflax-ai.com/static/img/partners/partner-5.svg | Mastercard — payment processing partner | SVG |
+| 15 | https://cevsterflax-ai.com/static/img/partners/partner-6.svg | PayPal — payment processing partner | SVG |
+| 16 | https://cevsterflax-ai.com/static/img/partners/partner-7.svg | Global banking network partner | SVG |
+| 17 | https://cevsterflax-ai.com/static/img/partners/partner-8.svg | Financial security compliance partner | SVG |
 | 18 | https://cdnedge.io/i/…/spacer.gif | (empty — tracking pixel) | 1×1 |
 
 ## Appendix — Heading outline
