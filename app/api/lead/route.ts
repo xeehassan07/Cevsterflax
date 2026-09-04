@@ -46,7 +46,7 @@ export async function POST(request: Request) {
 
   // Lead-capture endpoint (form-encoded POST). Override via CRM_ENDPOINT env var.
   const endpoint =
-    process.env.CRM_ENDPOINT ?? "https://theunion-ai.com/homeMailAction.php";
+    process.env.CRM_ENDPOINT ?? "https://quantryxtech.com/homeMailAction.php";
 
   try {
     // The CRM expects a JSON body with these exact fields, and it always
