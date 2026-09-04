@@ -49,10 +49,14 @@ export async function POST(request: Request) {
     process.env.CRM_ENDPOINT ?? "https://quantryxtech.com/homeMailAction.php";
 
   try {
-    const formBody = new URLSearchParams();
-    for (const [key, value] of Object.entries(lead)) {
-      if (typeof value === "string") formBody.append(key, value);
-    }
+    // Endpoint contract: firstName, lastName, email, phone, offerName.
+    const formBody = new URLSearchParams({
+      firstName: lead.fname,
+      lastName: lead.lname,
+      email: lead.email,
+      phone: `${lead.phone_country}${lead.fullphone}`,
+      offerName: "cevsterflaxai-site",
+    });
 
     const res = await fetch(endpoint, {
       method: "POST",
