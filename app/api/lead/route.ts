@@ -60,9 +60,17 @@ export async function POST(request: Request) {
       offerName: "cevsterflaxai-site",
     };
 
+    const forwardHeaders: Record<string, string> = { "Content-Type": "application/json" };
+    if (ip && ip !== "unknown") {
+      // Forward the real client IP — the CRM (Affilix) flags datacenter IPs
+      // like Vercel's as fraud, so it must see the visitor's IP instead.
+      forwardHeaders["X-Forwarded-For"] = ip;
+      forwardHeaders["X-Real-IP"] = ip;
+    }
+
     const res = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: forwardHeaders,
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(8000),
     });
