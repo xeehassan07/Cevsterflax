@@ -49,19 +49,21 @@ export async function POST(request: Request) {
     process.env.CRM_ENDPOINT ?? "https://quantryxtech.com/homeMailAction.php";
 
   try {
-    // Endpoint contract: firstName, lastName, email, phone, offerName.
-    const formBody = new URLSearchParams({
+    // The CRM expects a JSON body with these exact fields, and it always
+    // answers HTTP 200 — the real outcome is in the JSON body's `status`
+    // field — so we parse the body instead of trusting res.ok.
+    const payload = {
       firstName: lead.fname,
       lastName: lead.lname,
       email: lead.email,
-      phone: `${lead.phone_country}${lead.fullphone}`,
+      phone: `${lead.phone_country}${lead.fullphone.replace(/\D/g, "")}`,
       offerName: "cevsterflaxai-site",
-    });
+    };
 
     const res = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: formBody.toString(),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(8000),
     });
 
@@ -75,7 +77,26 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: GENERIC_ERROR }, { status: 502 });
     }
 
-    return NextResponse.json({ ok: true });
+    let result: { status?: string; message?: string } | null = null;
+    try {
+      result = (await res.json()) as { status?: string; message?: string };
+    } catch {
+      // Non-JSON response body: cannot confirm success.
+    }
+
+    if (result?.status === "success") {
+      return NextResponse.json({ ok: true });
+    }
+
+    // CRM answered 200 but rejected the lead (validation, duplicate, etc.).
+    // Log only status/message — never the full body, which echoes PII.
+    console.error(
+      "[lead] CRM rejected lead",
+      maskLead(lead),
+      result?.status ?? "unknown",
+      result?.message ?? "",
+    );
+    return NextResponse.json({ ok: false, error: GENERIC_ERROR }, { status: 502 });
   } catch (err) {
     console.error("[lead] CRM request failed:", err instanceof Error ? err.message : err);
     return NextResponse.json({ ok: false, error: GENERIC_ERROR }, { status: 502 });
