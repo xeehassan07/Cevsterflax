@@ -41,19 +41,19 @@ export const nav = {
 /* ------------------------------------------------------------------ hero */
 export const hero = {
   eyebrow: "AI TRADING PLATFORM",
-  title: "Trade smarter. Move faster.",
+  title: "Trade Smarter. Move Faster.",
   subtitle:
     "A new standard in crypto and multi-market trading. Advanced security, transparent fees, AI-driven insights, and an interface that stays out of your way.",
   cta: { label: "Start trading — 350 CAD min.", href: "/sign" },
   // Benefit checklist shown under the hero CTA (verbatim feature titles).
   points: [
-    "Bank-grade security",
-    "AI market signals",
-    "Automated trading",
-    "Multi-market access",
+    "Bank-Grade Security",
+    "AI Market Signals",
+    "Automated Trading",
+    "Multi-Market Access",
   ],
   form: {
-    heading: "Open your account in 2 minutes",
+    heading: "Open Your Account In 2 Minutes",
     button: "Create free account",
     successTitle: "You're already registered",
     successBody:
@@ -91,12 +91,12 @@ export const platform = {
     height: 968,
   },
   eyebrow: "Trading platform",
-  h2: ["Professional charts.", "Mobile-ready."],
+  h2: ["Professional Charts.", "Mobile-Ready."],
   body: "A clean interface built like a modern exchange — live BTC/USDT data, portfolio tracking, and one-tap execution. Designed to build confidence from your first login.",
   list: [
-    "Real-time candlestick charts",
-    "Portfolio & P/L at a glance",
-    "Secure account dashboard",
+    "Real-Time Candlestick Charts",
+    "Portfolio & P/L At A Glance",
+    "Secure Account Dashboard",
   ],
   cta: { label: "Try the platform", href: "/sign" },
 } as const;
@@ -110,37 +110,37 @@ export type Feature = {
 
 export const features = {
   eyebrow: "WHY CEVSTERFLAX",
-  h2: "Everything you need to trade with confidence",
+  h2: "Everything You Need To Trade With Confidence",
   body: "Security, speed, and intelligence — combined in one clean platform designed for modern traders.",
   items: [
     {
       icon: "shield",
-      title: "Bank-grade security",
+      title: "Bank-Grade Security",
       body: "SSL encryption, 2FA, and secure fund handling protect your data and capital at every step.",
     },
     {
       icon: "signal",
-      title: "AI market signals",
+      title: "AI Market Signals",
       body: "Accurate, real-time insights help you spot opportunities and make informed decisions faster.",
     },
     {
       icon: "bot",
-      title: "Automated trading",
+      title: "Automated Trading",
       body: "AI-powered bots work around the clock to execute strategies efficiently while you stay in control.",
     },
     {
       icon: "globe",
-      title: "Multi-market access",
+      title: "Multi-Market Access",
       body: "Trade crypto, forex, stocks, and commodities from a single unified environment.",
     },
     {
       icon: "zap",
-      title: "Low-latency execution",
+      title: "Low-Latency Execution",
       body: "Optimized infrastructure delivers stable order execution even during peak market activity.",
     },
     {
       icon: "layout",
-      title: "Clean interface",
+      title: "Clean Interface",
       body: "Minimal design that reduces noise so you can focus on strategy, not navigation.",
     },
   ] satisfies Feature[],
@@ -158,14 +158,14 @@ export type Ticker = {
 
 export const markets = {
   eyebrow: "LIVE MARKETS",
-  h2: "Trade Bitcoin, Ethereum, and more",
+  h2: "Trade Bitcoin, Ethereum, And More",
   body: "Real-time prices, advanced indicators, and a professional-grade view of the markets you care about.",
   // Benefit checklist under the markets copy (verbatim feature titles).
   points: [
-    "Real-time candlestick charts",
-    "Low-latency execution",
-    "Clean interface",
-    "Portfolio & P/L at a glance",
+    "Real-Time Candlestick Charts",
+    "Low-Latency Execution",
+    "Clean Interface",
+    "Portfolio & P/L At A Glance",
   ],
   cta: { label: "Get market access", href: "/sign" },
   widgetLabel: "MARKETS · LIVE",
@@ -210,27 +210,27 @@ export type Step = { title: string; body: string };
 
 export const steps = {
   eyebrow: "GETTING STARTED",
-  h2: "From signup to your first trade in minutes",
+  h2: "From Signup To Your First Trade In Minutes",
   body: "A guided path — no complexity, no guesswork.",
   items: [
     {
-      title: "Create your account",
+      title: "Create Your Account",
       body: "Sign up with your details and get instant, secure access to the platform.",
     },
     {
-      title: "Verify your email",
+      title: "Verify Your Email",
       body: "Confirm your address to unlock the full trading environment.",
     },
     {
-      title: "Fund your account",
+      title: "Fund Your Account",
       body: "Deposit a minimum of 350 CAD via bank transfer, card, or e-wallet.",
     },
     {
-      title: "Set your strategy",
+      title: "Set Your Strategy",
       body: "Define risk level and preferences — go manual or let AI automation handle execution.",
     },
     {
-      title: "Start trading",
+      title: "Start Trading",
       body: "Enter the market with live charts, tools, and support whenever you need it.",
     },
   ] satisfies Step[],
@@ -252,7 +252,7 @@ export const payments: PaymentBadge[] = [
 
 export const funding = {
   eyebrow: "FUNDING",
-  h2: "Deposit with methods you already trust",
+  h2: "Deposit With Methods You Already Trust",
   body: "Cards, e-wallets, and bank transfers — secured with SSL encryption.",
   label: "SECURE PAYMENTS ACCEPTED",
 } as const;
@@ -262,7 +262,7 @@ export type Partner = { src: string; alt: string };
 
 export const partners = {
   eyebrow: "TRUSTED INFRASTRUCTURE",
-  h2: "Built on industry-standard partners",
+  h2: "Built On Industry-Standard Partners",
   items: [
     { src: "/static/img/partners/partner-1.svg", alt: "Coinbase — technology infrastructure partner" },
     { src: "/static/img/partners/partner-2.svg", alt: "TradingView — market data partner" },
@@ -286,7 +286,7 @@ export type Review = {
 
 export const reviews = {
   eyebrow: "REVIEWS",
-  h2: "What traders are saying",
+  h2: "What Traders Are Saying",
   items: [
     {
       quote:
@@ -328,30 +328,30 @@ export type FaqItem = { question: string; answer: string };
 
 export const faq = {
   eyebrow: "FAQ",
-  h2: "Common questions",
+  h2: "Common Questions",
   items: [
     {
-      question: "How do I get started?",
+      question: "How Do I Get Started?",
       answer:
         "Create an account with your basic details, complete a short verification step, and deposit the minimum of 350 CAD. You'll unlock the full platform — live charts, trading tools, and guided onboarding.",
     },
     {
-      question: "Is my money and data safe?",
+      question: "Is My Money And Data Safe?",
       answer:
         "We use SSL encryption, two-factor authentication, and secure processing through trusted providers. Your personal data is handled under strict security policies at every level.",
     },
     {
-      question: "When can I withdraw profits?",
+      question: "When Can I Withdraw Profits?",
       answer:
         "Request withdrawals anytime from your dashboard. Processing usually takes 1–3 business days. Applicable fees and timelines are always shown upfront — no surprises.",
     },
     {
-      question: "Do I need trading experience?",
+      question: "Do I Need Trading Experience?",
       answer:
         "Not at all. Guided onboarding, simple tutorials, and AI-assisted tools help you learn at your own pace. Whether you're new or experienced, support is available 24/7.",
     },
     {
-      question: "What markets can I trade?",
+      question: "What Markets Can I Trade?",
       answer:
         "Access cryptocurrencies, forex, global stocks, and commodities from one interface. Real-time data, integrated analytics, and support for both manual and automated strategies.",
     },
@@ -363,12 +363,12 @@ export type Spec = { item: string; detail: string };
 
 export const specs = {
   eyebrow: "PLATFORM",
-  h2: "Core capabilities at a glance",
+  h2: "Core Capabilities At A Glance",
   rows: [
-    { item: "AI trading engine", detail: "Advanced market analysis powered by machine learning" },
-    { item: "Funding methods", detail: "Credit cards, bank transfers, PayPal, e-wallets" },
-    { item: "Device access", detail: "Web, tablet, and mobile — fully responsive" },
-    { item: "Signal accuracy", detail: "Up to 85% on supported AI strategies" },
+    { item: "AI Trading Engine", detail: "Advanced market analysis powered by machine learning" },
+    { item: "Funding Methods", detail: "Credit cards, bank transfers, PayPal, e-wallets" },
+    { item: "Device Access", detail: "Web, tablet, and mobile — fully responsive" },
+    { item: "Signal Accuracy", detail: "Up to 85% on supported AI strategies" },
     { item: "Markets", detail: "Crypto, forex, stocks, commodities" },
     { item: "Onboarding", detail: "Fast account setup with guided verification" },
     { item: "Support", detail: "Professional 24/7 assistance — Contact us" },
@@ -387,10 +387,10 @@ export const rating = {
 
 /* --------------------------------------------------------- final CTA band */
 export const finalCta = {
-  h2: "Ready to trade on a platform built for clarity?",
+  h2: "Ready To Trade On A Platform Built For Clarity?",
   body: "Join private traders and businesses who buy, sell, and manage digital assets with confidence.",
   form: {
-    heading: "Create your free account",
+    heading: "Create Your Free Account",
     button: "Create free account",
     successTitle: "You're already registered",
     successBody:
@@ -481,31 +481,31 @@ export const footer = {
 /* ------------------------------------------------------ product page */
 export const productPage = {
   eyebrow: "Product",
-  title: "Digital analytics built for traders",
+  title: "Digital Analytics Built For Traders",
   subtitle: "One platform. Every market. Tools that keep up with you.",
   features: [
     {
-      title: "Real-time charts",
+      title: "Real-Time Charts",
       body: "Live price feeds, advanced indicators, and market depth across all supported assets.",
     },
     {
-      title: "AI signal engine",
+      title: "AI Signal Engine",
       body: "Machine-learning models surface high-probability setups with clear entry and exit context.",
     },
     {
-      title: "Automation suite",
+      title: "Automation Suite",
       body: "Configure bots with custom risk parameters — set it and monitor, or trade manually side by side.",
     },
     {
-      title: "Risk controls",
+      title: "Risk Controls",
       body: "Stop-loss, take-profit, and position sizing tools integrated into every workflow.",
     },
     {
-      title: "Portfolio tracker",
+      title: "Portfolio Tracker",
       body: "Unified view of holdings, P&L, and allocation across crypto and traditional markets.",
     },
     {
-      title: "Learning hub",
+      title: "Learning Hub",
       body: "Guided tutorials and market explainers for beginners and intermediate traders alike.",
     },
   ],
@@ -515,20 +515,20 @@ export const productPage = {
 /* -------------------------------------------------------- offer page */
 export const offerPage = {
   eyebrow: "Offer",
-  title: "Get your portfolio tracker — free with signup",
+  title: "Get Your Portfolio Tracker — Free With Signup",
   subtitle: "Start with 350 CAD. Scale when you're ready.",
   plan: {
-    title: "Starter access",
+    title: "Starter Access",
     points: ["350 CAD minimum deposit", "Full platform", "AI signals", "24/7 support"],
   },
   details: [
-    { label: "What's included", value: "Live charts, multi-market trading, portfolio tracker, guided onboarding" },
+    { label: "What's Included", value: "Live charts, multi-market trading, portfolio tracker, guided onboarding" },
     { label: "Funding", value: "Card, bank transfer, PayPal, e-wallets" },
     { label: "Withdrawals", value: "Anytime · 1–3 business days · Fees shown upfront" },
     { label: "Devices", value: "Web, tablet, mobile — no download required" },
   ],
   form: {
-    heading: "Claim your offer now",
+    heading: "Claim Your Offer Now",
     button: "Create free account",
     successTitle: "You're already registered",
     successBody:
@@ -539,10 +539,10 @@ export const offerPage = {
 /* -------------------------------------------------------- sign page */
 export const signPage = {
   eyebrow: "Get started",
-  title: "Open your trading account",
+  title: "Open Your Trading Account",
   subtitle: "Join thousands of traders. Minimum deposit 350 CAD.",
   form: {
-    heading: "Enter your details below",
+    heading: "Enter Your Details Below",
     button: "Create free account",
     successTitle: "You're already registered",
     successBody:
@@ -553,19 +553,19 @@ export const signPage = {
 /* ----------------------------------------------------- contact page */
 export const contactPage = {
   eyebrow: "Contact",
-  title: "We're here to help",
+  title: "We're Here To Help",
   subtitle:
     "Professional support around the clock for account, trading, and technical questions.",
   email: {
-    label: "Email support",
+    label: "Email Support",
     body: "For general inquiries and account assistance:",
   },
   response: {
-    label: "Response time",
+    label: "Response Time",
     body: "Most requests are answered within a few hours. Urgent trading issues are prioritised.",
   },
   cta: {
-    title: "Ready to start?",
+    title: "Ready To Start?",
     body: "Open an account in minutes — no call required.",
     label: "Create account",
     href: "/sign",
@@ -575,36 +575,36 @@ export const contactPage = {
 /* -------------------------------------------------------- FAQ page */
 export const faqPage = {
   eyebrow: "FAQ",
-  title: "Frequently asked questions",
+  title: "Frequently Asked Questions",
   subtitle: "Everything you need to know before you start.",
   items: [
     {
-      question: "How do I get started?",
+      question: "How Do I Get Started?",
       answer:
         "Create an account, verify your email, and deposit a minimum of 350 CAD. You'll get immediate access to charts, tools, and onboarding guides.",
     },
     {
-      question: "Is Cevsterflax safe and legitimate?",
+      question: "Is Cevsterflax Safe And Legitimate?",
       answer:
         "We use industry-standard SSL encryption, 2FA, and verified payment processors. Security is built into every layer of the platform.",
     },
     {
-      question: "What are the fees?",
+      question: "What Are The Fees?",
       answer:
         "Fees are transparent and displayed before you confirm any transaction. No hidden charges on deposits or withdrawals.",
     },
     {
-      question: "Can I use automated trading?",
+      question: "Can I Use Automated Trading?",
       answer:
         "Yes. Configure AI-assisted bots with your risk preferences, or trade manually — switch anytime.",
     },
     {
-      question: "How do withdrawals work?",
+      question: "How Do Withdrawals Work?",
       answer:
         "Request a withdrawal from your dashboard. Processing typically takes 1–3 business days depending on your payment method.",
     },
   ],
-  cta: { title: "Still have questions?", label: "Contact support", href: "/contact" },
+  cta: { title: "Still Have Questions?", label: "Contact support", href: "/contact" },
 } as const;
 
 /* ----------------------------------------------------- legal pages */
@@ -622,11 +622,11 @@ export const privacyPage: {
     'This Privacy Policy describes how Cevsterflax ("we", "us") collects and processes personal information when you use our website and services.',
   sections: [
     {
-      heading: "Information we collect",
+      heading: "Information We Collect",
       body: "We may collect: name, email address, phone number, country of residence, IP address, and information you provide through forms or support requests.",
     },
     {
-      heading: "How we use your information",
+      heading: "How We Use Your Information",
       list: [
         "To create and manage your account",
         "To provide trading platform access and customer support",
@@ -635,11 +635,11 @@ export const privacyPage: {
       ],
     },
     {
-      heading: "Data security",
+      heading: "Data Security",
       body: "We implement technical and organisational measures including SSL encryption and access controls to protect your data.",
     },
     {
-      heading: "Your rights",
+      heading: "Your Rights",
       body: "Depending on your jurisdiction, you may have rights to access, correct, or delete your personal data. Contact us to exercise these rights.",
     },
     {
@@ -665,19 +665,19 @@ export const termsPage: {
       body: "You must be at least 18 years old and legally permitted to trade financial instruments in your jurisdiction.",
     },
     {
-      heading: "Risk disclosure",
+      heading: "Risk Disclosure",
       body: "Trading cryptocurrencies, forex, CFDs, and other financial instruments involves substantial risk of loss. Past performance does not guarantee future results. Only trade with capital you can afford to lose.",
     },
     {
-      heading: "Account responsibilities",
+      heading: "Account Responsibilities",
       body: "You are responsible for maintaining the confidentiality of your account credentials and for all activity under your account.",
     },
     {
-      heading: "Service availability",
+      heading: "Service Availability",
       body: "We strive for continuous availability but do not guarantee uninterrupted access. Maintenance, market conditions, or technical issues may affect service.",
     },
     {
-      heading: "Limitation of liability",
+      heading: "Limitation Of Liability",
       body: "Cevsterflax is not liable for trading losses or damages arising from use of information on this site. Seek independent financial advice where appropriate.",
     },
     {
