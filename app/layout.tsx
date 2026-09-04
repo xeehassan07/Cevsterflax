@@ -42,6 +42,9 @@ export const metadata: Metadata = {
     images: [meta.ogImage],
   },
   robots: { index: true, follow: true },
+  verification: {
+    google: "mBbXnheEOlew0i6_8P-NtPa5PqCrHwG6lDtHMHvU3rI",
+  },
 };
 
 export default function RootLayout({
