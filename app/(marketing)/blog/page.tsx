@@ -23,16 +23,14 @@ export default function BlogPage() {
         }}
       >
         <Container className="relative">
-          <div className="flex flex-col items-center gap-5 py-16 text-center md:py-24">
+          <div className="flex flex-col items-start gap-5 py-16 text-left md:py-24">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-small font-semibold uppercase tracking-[0.18em] text-white">
                 {blog.eyebrow}
               </span>
             </Reveal>
             <Reveal>
-              <h1 className="max-w-3xl text-display text-white text-balance">
-                {blog.title}
-              </h1>
+              <h1 className="text-display text-white">{blog.title}</h1>
             </Reveal>
             <Reveal>
               <p className="max-w-2xl text-body text-white/85">{blog.subtitle}</p>
