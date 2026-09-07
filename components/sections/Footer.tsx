@@ -5,7 +5,7 @@ import Logo from "@/components/ui/Logo";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-base">
+    <footer className="border-t border-line bg-surface">
       <Container>
         <div className="flex flex-col gap-10 py-14 md:py-16">
           {/* Brand + link columns */}
@@ -45,7 +45,7 @@ export default function Footer() {
           </div>
 
           {/* Risk disclosure */}
-          <div className="rounded-card border border-line bg-surface p-5 md:p-6">
+          <div className="rounded-card border border-line bg-surface-2 p-5 md:p-6">
             <p className="mb-2 flex items-center gap-2 text-small font-semibold uppercase tracking-[0.18em] text-ink-muted">
               <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden />
               Risk disclosure
