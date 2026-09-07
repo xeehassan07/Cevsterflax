@@ -147,7 +147,7 @@ export default function BlogPostPage({ params }: Props) {
       {/* Header */}
       <div className="border-b border-line bg-surface">
         <Container>
-          <div className="flex flex-col gap-5 py-12 md:py-16">
+          <div className="flex flex-col gap-4 py-8 md:py-10">
             <a
               href="/blog"
               className="inline-flex items-center gap-1.5 text-small font-medium text-brand transition-colors hover:text-brand-hover"
@@ -170,8 +170,10 @@ export default function BlogPostPage({ params }: Props) {
               <time dateTime={post.date}>{post.dateLabel}</time>
             </div>
 
-            <h1 className="text-h2 text-ink">{post.title}</h1>
-            <p className="text-[1.25rem] leading-[1.6] text-ink">{post.description}</p>
+            <h1 className="text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.02em] text-ink">
+              {post.title}
+            </h1>
+            <p className="text-[1.125rem] leading-[1.6] text-ink">{post.description}</p>
           </div>
         </Container>
       </div>
