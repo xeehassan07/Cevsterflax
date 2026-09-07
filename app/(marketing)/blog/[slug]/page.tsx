@@ -63,7 +63,7 @@ export default function BlogPostPage({ params }: Props) {
       {/* Header */}
       <div className="border-b border-line bg-gradient-to-b from-brand/5 to-transparent">
         <Container>
-          <div className="mx-auto flex max-w-3xl flex-col gap-5 py-12 md:py-16">
+          <div className="flex flex-col gap-5 py-12 md:py-16">
             <a
               href="/blog"
               className="inline-flex items-center gap-1.5 text-small font-medium text-brand transition-colors hover:text-brand-hover"
@@ -86,7 +86,7 @@ export default function BlogPostPage({ params }: Props) {
               <time dateTime={post.date}>{post.dateLabel}</time>
             </div>
 
-            <h1 className="text-display text-ink">{post.title}</h1>
+            <h1 className="text-h2 text-ink">{post.title}</h1>
             <p className="text-[1.125rem] leading-relaxed text-ink">{post.description}</p>
           </div>
         </Container>
@@ -94,7 +94,7 @@ export default function BlogPostPage({ params }: Props) {
 
       {/* Body */}
       <Container>
-        <div className="mx-auto flex max-w-3xl flex-col gap-8 py-12 md:py-16">
+        <div className="flex flex-col gap-8 py-12 md:py-16">
           {/* Table of contents */}
           {sections.length > 0 && (
             <nav
