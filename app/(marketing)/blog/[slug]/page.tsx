@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { blogPosts, type BlogBlock } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -25,6 +26,26 @@ export function generateMetadata({ params }: Props): Metadata {
 const slugify = (text: string) =>
   text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+const inlineLink =
+  "font-medium text-brand underline underline-offset-2 transition-colors hover:text-brand-hover";
+
+/** Renders `[label](url)` inline links inside plain-text blocks. */
+function renderInline(text: string): ReactNode {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, i) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (match) {
+      const [, label, href] = match;
+      return (
+        <a key={i} href={href} className={inlineLink}>
+          {label}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case "h2":
@@ -39,13 +60,30 @@ function Block({ block }: { block: BlogBlock }) {
           {block.items.map((item) => (
             <li key={item} className="flex items-start gap-3 text-body text-ink-muted">
               <Check className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden />
-              <span>{item}</span>
+              <span>{renderInline(item)}</span>
             </li>
           ))}
         </ul>
       );
+    case "cta":
+      return (
+        <div className="rounded-card bg-gradient-to-br from-brand to-brand-hover p-6 text-white md:p-8">
+          <h2 className="text-h3 text-white">{block.title}</h2>
+          <a
+            href={block.href}
+            className="mt-4 inline-flex items-center gap-2 rounded-control bg-white px-5 py-3 text-body font-semibold text-brand transition-colors hover:bg-white/90"
+          >
+            {block.label}
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </a>
+        </div>
+      );
     default:
-      return <p className="text-body leading-relaxed text-ink-muted">{block.text}</p>;
+      return (
+        <p className="text-body leading-relaxed text-ink-muted">
+          {renderInline(block.text)}
+        </p>
+      );
   }
 }
 
@@ -131,10 +169,10 @@ export default function BlogPostPage({ params }: Props) {
           </div>
 
           {/* CTA */}
-          <div className="rounded-card border border-brand/20 bg-gradient-to-br from-brand/5 to-brand/10 p-6 md:p-8">
-            <h2 className="text-h3 text-ink">{post.cta.title}</h2>
+          <div className="rounded-card bg-gradient-to-br from-brand to-brand-hover p-6 text-white md:p-8">
+            <h2 className="text-h3 text-white">{post.cta.title}</h2>
             <div className="mt-5">
-              <Button href={post.cta.href} size="lg">
+              <Button href={post.cta.href} size="lg" variant="secondary">
                 {post.cta.label}
               </Button>
             </div>

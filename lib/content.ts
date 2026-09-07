@@ -701,7 +701,8 @@ export const termsPage: {
 export type BlogBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: string[] }
+  | { type: "cta"; title: string; label: string; href: string };
 
 export type BlogPost = {
   slug: string;
@@ -740,7 +741,7 @@ export const blogPosts: BlogPost[] = [
     blocks: [
       {
         type: "p",
-        text: "AI trading sounds futuristic — and in some ways it is. But the core idea is simpler than most people expect: software looks at market data, finds patterns, and helps you act on them faster than you could on your own. Here's how it actually works.",
+        text: "AI trading sounds futuristic — and in some ways it is. But the core idea is simpler than most people expect: software looks at market data, finds patterns, and helps you act on them faster than you could on your own. New to Cevsterflax? Read our [full platform review](/cevsterflax-review-scam-legit) first. Here's how it actually works.",
       },
       { type: "h2", text: "What AI trading actually is" },
       {
@@ -777,7 +778,13 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "How to use AI trading responsibly" },
       {
         type: "p",
-        text: "Start small, set clear risk limits, and review your settings regularly. The best approach is to treat automation as a way to save time and stay disciplined — while keeping full control over what you trade and how much you risk.",
+        text: "Start small, set clear risk limits, and review your settings regularly. The best approach is to treat automation as a way to save time and stay disciplined — while keeping full control over what you trade and how much you risk. If you want to try AI-assisted tools yourself, [open a free Cevsterflax account](/register).",
+      },
+      {
+        type: "cta",
+        title: "See how AI-assisted trading works for yourself",
+        label: "Open your account",
+        href: "/register",
       },
       { type: "h2", text: "The bottom line" },
       {
@@ -813,7 +820,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "2. Choose a platform that fits your level" },
       {
         type: "p",
-        text: "Look for a platform with a clean interface, clear fees, and solid security such as SSL encryption and two-factor authentication. If you're new, guided onboarding and 24/7 support matter more than a long list of advanced features.",
+        text: "Look for a platform with a clean interface, clear fees, and solid security such as SSL encryption and two-factor authentication. If you're new, guided onboarding and 24/7 support matter more than a long list of advanced features. [Open a free Cevsterflax account](/register) to get both from day one.",
       },
       { type: "h2", text: "3. Start with a small, affordable amount" },
       {
@@ -829,6 +836,12 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         text: "Check your results regularly, adjust your approach, and keep building your knowledge. Consistent learning matters more than chasing quick wins.",
+      },
+      {
+        type: "cta",
+        title: "Ready to take your first step?",
+        label: "Create your account",
+        href: "/register",
       },
       { type: "h2", text: "A final word on risk" },
       {
@@ -854,7 +867,7 @@ export const blogPosts: BlogPost[] = [
     blocks: [
       {
         type: "p",
-        text: "Crypto, forex, and stocks each work differently, and each comes with its own risk profile. Here's a straightforward comparison to help you decide where to begin.",
+        text: "Crypto, forex, and stocks each work differently, and each comes with its own risk profile. Here's a straightforward comparison to help you decide where to begin. You can also see [what Cevsterflax supports](/product) across all three markets.",
       },
       { type: "h2", text: "Cryptocurrency" },
       {
@@ -874,7 +887,13 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Which should you choose first?" },
       {
         type: "p",
-        text: "There's no single right answer — it depends on your goals, time, and risk tolerance. Many traders start with one market they understand well, then expand. A multi-market platform lets you learn one at a time without switching providers.",
+        text: "There's no single right answer — it depends on your goals, time, and risk tolerance. Many traders start with one market they understand well, then expand. A multi-market platform lets you learn one at a time without switching providers. [Create a free Cevsterflax account](/register) to trade all three markets from one place.",
+      },
+      {
+        type: "cta",
+        title: "Trade crypto, forex, and stocks from one account",
+        label: "Explore the platform",
+        href: "/register",
       },
       { type: "h2", text: "The real key isn't the market — it's risk" },
       {
