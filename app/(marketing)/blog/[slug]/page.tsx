@@ -52,7 +52,7 @@ function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case "h2":
       return (
-        <h2 id={slugify(block.text)} className="scroll-mt-28 text-h2 text-ink">
+        <h2 id={slugify(block.text)} className="scroll-mt-28 text-h3 text-ink">
           {block.text}
         </h2>
       );
