@@ -23,7 +23,7 @@ export default function BlogPage() {
         }}
       >
         <Container className="relative">
-          <div className="flex flex-col items-start gap-5 py-16 text-left md:py-24">
+          <div className="flex flex-col items-start gap-5 py-10 text-left md:py-14">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-small font-semibold uppercase tracking-[0.18em] text-white">
                 {blog.eyebrow}
