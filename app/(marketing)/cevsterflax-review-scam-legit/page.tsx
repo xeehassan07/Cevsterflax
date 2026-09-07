@@ -29,22 +29,20 @@ export default function ReviewsPage() {
         }}
       >
         <Container className="relative">
-          <div className="flex flex-col items-center gap-6 py-16 text-center md:py-24">
+          <div className="flex flex-col items-start gap-5 py-10 text-left md:py-14">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-small font-semibold uppercase tracking-[0.18em] text-white">
                 Platform Review
               </span>
             </Reveal>
             <Reveal>
-              <h1 className="max-w-3xl text-display text-white text-balance">
-                {reviewsPage.title}
-              </h1>
+              <h1 className="text-display text-white">{reviewsPage.title}</h1>
             </Reveal>
             <Reveal>
               <p className="max-w-2xl text-body text-white/85">{reviewsPage.subtitle}</p>
             </Reveal>
             <Reveal>
-              <div className="flex flex-wrap items-center justify-center gap-2">
+              <div className="flex flex-wrap items-center justify-start gap-2">
                 {reviewsPage.badges.map((badge) => (
                   <span
                     key={badge}
@@ -56,7 +54,7 @@ export default function ReviewsPage() {
               </div>
             </Reveal>
             <Reveal>
-              <div className="flex flex-col items-center gap-4 sm:flex-row">
+              <div className="flex flex-col items-start gap-4 sm:flex-row">
                 <Button href={reviewsPage.verdict.cta.href} variant="secondary" size="lg">
                   {reviewsPage.verdict.cta.label}
                 </Button>
