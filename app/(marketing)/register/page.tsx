@@ -17,10 +17,10 @@ export default function RegisterPage() {
     <>
       {/* Hero */}
       <section
-        className="relative overflow-hidden"
+        className="relative overflow-hidden border-b border-line"
         style={{
           backgroundImage:
-            "radial-gradient(70% 90% at 18% 0%, rgba(255,255,255,0.12), transparent 60%), linear-gradient(135deg, #013F9F 0%, #0A4FC4 55%, #1D6BE0 100%)",
+            "radial-gradient(60% 60% at 85% 10%, rgba(1,63,159,0.06), transparent 60%), linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 100%)",
         }}
       >
         <Container className="relative">
@@ -28,21 +28,21 @@ export default function RegisterPage() {
             {/* Copy */}
             <Reveal>
               <div className="flex flex-col gap-5">
-                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-small font-semibold uppercase tracking-[0.18em] text-white">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-4 py-1.5 text-small font-semibold uppercase tracking-[0.18em] text-brand">
                   {registerPage.eyebrow}
                 </span>
-                <h1 className="text-h2 text-white">{registerPage.title}</h1>
-                <p className="max-w-xl text-body text-white/85">
+                <h1 className="text-h2 text-ink">{registerPage.title}</h1>
+                <p className="max-w-xl text-body text-ink-muted">
                   {registerPage.subtitle}
                 </p>
                 <ul className="mt-2 flex flex-col gap-3">
                   {registerPage.perks.map((perk) => (
                     <li
                       key={perk}
-                      className="flex items-center gap-3 text-body text-white"
+                      className="flex items-center gap-3 text-body text-ink"
                     >
                       <CheckCircle2
-                        className="h-5 w-5 shrink-0 text-white/90"
+                        className="h-5 w-5 shrink-0 text-brand"
                         aria-hidden
                       />
                       <span>{perk}</span>

@@ -15,6 +15,11 @@ const nextConfig = {
         destination: "/cevsterflax-review-scam-legit",
         permanent: true,
       },
+      {
+        source: "/login",
+        destination: "/register",
+        permanent: true,
+      },
     ];
   },
 };

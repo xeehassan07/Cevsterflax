@@ -441,6 +441,7 @@ export const footer = {
       heading: "Company",
       links: [
         { label: "Home", href: "/" },
+        { label: "About", href: "/about" },
         { label: "Contact", href: "/contact" },
       ],
     },
@@ -562,6 +563,45 @@ export const thankYouPage = {
   cta: { label: "Back to home", href: "/" },
 } as const;
 
+/* ------------------------------------------------------- about page */
+export const aboutPage = {
+  eyebrow: "About",
+  title: "About Cevsterflax",
+  subtitle:
+    "An AI-assisted trading platform for crypto, forex, stocks, and commodities — built to make multi-market trading clearer and more accessible.",
+  mission: {
+    heading: "Our Mission",
+    body: [
+      "Cevsterflax brings AI-assisted signals, automated trading tools, and real-time charts together in one secure account. We built it so that both first-time traders and experienced investors can trade crypto, forex, stocks, and commodities with clarity and confidence.",
+      "We keep things transparent: fees are shown before you confirm any transaction, and our security uses SSL encryption and two-factor authentication throughout.",
+    ],
+  },
+  pillars: [
+    {
+      title: "AI-Assisted Insights",
+      body: "Machine-learning models surface potential setups with clear entry and exit context.",
+    },
+    {
+      title: "Multi-Market Access",
+      body: "Trade crypto, forex, global stocks, and commodities from a single account.",
+    },
+    {
+      title: "Security First",
+      body: "SSL encryption, two-factor authentication, and secure payment processing.",
+    },
+    {
+      title: "Transparent Fees",
+      body: "Charges are shown before every transaction — no hidden fees on deposits or withdrawals.",
+    },
+  ],
+  cta: {
+    title: "Ready To Start?",
+    body: "Open an account in minutes and explore the platform for yourself.",
+    label: "Create free account",
+    href: "/register",
+  },
+} as const;
+
 /* ----------------------------------------------------- contact page */
 export const contactPage = {
   eyebrow: "Contact",
@@ -604,6 +644,11 @@ export const faqPage = {
       question: "What Are The Fees?",
       answer:
         "Fees are transparent and displayed before you confirm any transaction. No hidden charges on deposits or withdrawals.",
+    },
+    {
+      question: "What Is The Minimum Deposit?",
+      answer:
+        "The minimum deposit is 350 CAD. You can fund your account by bank transfer, card, or e-wallet, and any withdrawal charges or timelines are shown upfront before you confirm.",
     },
     {
       question: "Can I Use Automated Trading?",
