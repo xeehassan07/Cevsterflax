@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { blogPosts, type BlogBlock } from "@/lib/content";
+import { blogPosts, site, meta, type BlogBlock } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
@@ -25,6 +25,8 @@ export function generateMetadata({ params }: Props): Metadata {
 
 const slugify = (text: string) =>
   text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+const base = site.url.replace(/\/$/, "");
 
 const inlineLink =
   "font-medium text-brand underline underline-offset-2 transition-colors hover:text-brand-hover";
@@ -58,7 +60,7 @@ function Block({ block }: { block: BlogBlock }) {
       return (
         <ul className="flex flex-col gap-3">
           {block.items.map((item) => (
-            <li key={item} className="flex items-start gap-3 text-body text-ink-muted">
+            <li key={item} className="flex items-start gap-3 text-[1.125rem] leading-[1.7] text-ink">
               <Check className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden />
               <span>{renderInline(item)}</span>
             </li>
@@ -80,7 +82,7 @@ function Block({ block }: { block: BlogBlock }) {
       );
     default:
       return (
-        <p className="text-body leading-relaxed text-ink-muted">
+        <p className="text-[1.125rem] leading-[1.8] text-ink">
           {renderInline(block.text)}
         </p>
       );
@@ -96,8 +98,52 @@ export default function BlogPostPage({ params }: Props) {
   );
   const related = blogPosts.filter((p) => p.slug !== post.slug);
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    articleSection: post.category,
+    inLanguage: "en",
+    mainEntityOfPage: `${base}/blog/${post.slug}`,
+    image: meta.ogImage,
+    author: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+      logo: { "@type": "ImageObject", url: `${base}/icon.svg` },
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${base}/blog` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: `${base}/blog/${post.slug}`,
+      },
+    ],
+  };
+
   return (
-    <article className="border-b border-line bg-base">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <article className="border-b border-line bg-base">
       {/* Header */}
       <div className="border-b border-line bg-gradient-to-b from-brand/5 to-transparent">
         <Container>
@@ -125,7 +171,7 @@ export default function BlogPostPage({ params }: Props) {
             </div>
 
             <h1 className="text-h2 text-ink">{post.title}</h1>
-            <p className="text-[1.125rem] leading-relaxed text-ink">{post.description}</p>
+            <p className="text-[1.25rem] leading-[1.6] text-ink">{post.description}</p>
           </div>
         </Container>
       </div>
@@ -162,7 +208,7 @@ export default function BlogPostPage({ params }: Props) {
           )}
 
           {/* Content */}
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-8">
             {post.blocks.map((block, i) => (
               <Block key={i} block={block} />
             ))}
@@ -210,5 +256,6 @@ export default function BlogPostPage({ params }: Props) {
         </div>
       </Container>
     </article>
+    </>
   );
 }
