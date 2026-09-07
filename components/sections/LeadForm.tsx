@@ -23,12 +23,22 @@ type Status = "idle" | "submitting" | "error";
 
 const MIN_SUBMIT_MS = 2000;
 
+const defaultIso = form.phone.defaultIso;
+const defaultDial =
+  form.phone.codes.find((c) => c.iso === defaultIso)?.dial ?? "+1";
+
+/** Convert a 2-letter country code ("US") into its flag emoji. */
+const countryFlag = (iso: string) =>
+  iso
+    .toUpperCase()
+    .replace(/[A-Z]/g, (ch) => String.fromCodePoint(127397 + ch.charCodeAt(0)));
+
 const INITIAL: LeadInput = {
   fname: "",
   lname: "",
   email: "",
   fullphone: "",
-  phone_country: form.phone.defaultCode,
+  phone_country: defaultDial,
   language: "",
   only_countries: "",
   subid: "",
@@ -70,6 +80,7 @@ export default function LeadForm({ source, className }: LeadFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [formError, setFormError] = useState<string | null>(null);
   const [values, setValues] = useState<LeadInput>(INITIAL);
+  const [selectedIso, setSelectedIso] = useState<string>(defaultIso);
   const [errors, setErrors] = useState<FieldErrors>({});
   const startedAtRef = useRef<number>(Date.now());
 
@@ -119,6 +130,35 @@ export default function LeadForm({ source, className }: LeadFormProps) {
     if (Object.keys(patch).length > 0) {
       setValues((v) => ({ ...v, ...patch }));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Detect the visitor's country from their IP and preselect the matching dial code.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      for (const url of ["https://ipwho.is/", "https://ipapi.co/json/"]) {
+        if (cancelled) return;
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const iso = typeof data?.country_code === "string" ? data.country_code : "";
+          if (!iso) continue;
+          const entry = form.phone.codes.find((c) => c.iso === iso.toUpperCase());
+          if (entry) {
+            setSelectedIso(entry.iso);
+            setValues((v) => ({ ...v, phone_country: entry.dial }));
+          }
+          return;
+        } catch {
+          // try the next provider
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -258,13 +298,18 @@ export default function LeadForm({ source, className }: LeadFormProps) {
               id="lead-phone-country"
               name="phone_country"
               aria-label={form.phone.countryLabel}
-              value={values.phone_country}
-              onChange={(e) => setField("phone_country", e.target.value)}
+              value={selectedIso}
+              onChange={(e) => {
+                const iso = e.target.value;
+                setSelectedIso(iso);
+                const entry = form.phone.codes.find((c) => c.iso === iso);
+                if (entry) setField("phone_country", entry.dial);
+              }}
               className="h-12 w-[6.5rem] bg-transparent text-body text-ink focus:outline-none"
             >
               {form.phone.codes.map((c) => (
-                <option key={c.code} value={c.code} className="bg-surface text-ink">
-                  {c.flag} {c.code}
+                <option key={c.iso} value={c.iso} className="bg-surface text-ink">
+                  {countryFlag(c.iso)} {c.dial}
                 </option>
               ))}
             </select>

@@ -77,7 +77,9 @@ export function coerceLead(body: unknown): LeadPayload {
     lname: asString(o.lname).trim(),
     email: asString(o.email).trim(),
     fullphone: asString(o.fullphone).trim(),
-    phone_country: asString(o.phone_country) || form.phone.defaultCode,
+    phone_country:
+      asString(o.phone_country) ||
+      (form.phone.codes.find((c) => c.iso === form.phone.defaultIso)?.dial ?? "+1"),
     language: asString(o.language),
     only_countries: asString(o.only_countries),
     subid: asString(o.subid),
