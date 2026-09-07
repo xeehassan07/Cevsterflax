@@ -7,7 +7,7 @@ const routes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/product", priority: 0.8 },
   { path: "/offer", priority: 0.8 },
-  { path: "/reviews", priority: 0.7 },
+  { path: "/cevsterflax-review-scam-legit", priority: 0.7 },
   { path: "/register", priority: 0.8 },
   { path: "/contact", priority: 0.6 },
   { path: "/faq", priority: 0.6 },

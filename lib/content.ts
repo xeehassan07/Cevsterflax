@@ -32,7 +32,7 @@ export const nav = {
     { label: "Home", href: "/" },
     { label: "Product", href: "/product" },
     { label: "Offer", href: "/offer" },
-    { label: "Reviews", href: "/reviews" },
+    { label: "Reviews", href: "/cevsterflax-review-scam-legit" },
     { label: "Contact", href: "/contact" },
     { label: "FAQ", href: "/faq" },
   ] satisfies NavLink[],
@@ -620,7 +620,7 @@ export const faqPage = {
 /* ----------------------------------------------------- reviews page */
 export const reviewsPage = {
   eyebrow: "Reviews",
-  title: "Cevsterflax Review 2026",
+  title: "Cevsterflax Review 2026: Scam or Legit?",
   subtitle:
     "An in-depth, balanced look at the Cevsterflax trading platform — what it does well, what to watch out for, and who it's best suited to.",
   badges: ["Bank-Grade Security", "24/7 Support", "350 CAD Minimum"],

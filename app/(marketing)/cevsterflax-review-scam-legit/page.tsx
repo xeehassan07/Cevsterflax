@@ -8,9 +8,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ArrowRight, Check, ShieldCheck, X } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
-  path: "/reviews",
-  title: "Cevsterflax Review | Cevsterflax",
-  description: reviewsPage.subtitle,
+  path: "/cevsterflax-review-scam-legit",
+  title: "Cevsterflax Review 2026: Scam or Legit? | Cevsterflax",
+  description:
+    "Is Cevsterflax a scam or legit? Our 2026 review covers how the AI trading platform works, security, fees, pros & cons, and how to open an account.",
 });
 
 const proseLink =
