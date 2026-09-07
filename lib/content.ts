@@ -32,6 +32,7 @@ export const nav = {
     { label: "Home", href: "/" },
     { label: "Product", href: "/product" },
     { label: "Offer", href: "/offer" },
+    { label: "Reviews", href: "/reviews" },
     { label: "Contact", href: "/contact" },
     { label: "FAQ", href: "/faq" },
   ] satisfies NavLink[],
@@ -614,6 +615,56 @@ export const faqPage = {
     },
   ],
   cta: { title: "Still Have Questions?", label: "Contact support", href: "/contact" },
+} as const;
+
+/* ----------------------------------------------------- reviews page */
+export const reviewsPage = {
+  eyebrow: "Reviews",
+  title: "Cevsterflax Review 2026",
+  subtitle:
+    "An in-depth, balanced look at the Cevsterflax trading platform — what it does well, what to watch out for, and who it's best suited to.",
+  overview: {
+    heading: "What Is Cevsterflax?",
+    body: [
+      "Cevsterflax is an AI-powered trading platform for crypto, forex, stocks, and commodities. It brings together real-time analytics, AI-assisted market signals, and automated trading inside a clean, browser-based interface designed to keep things simple.",
+      "The platform is built to serve a wide range of traders — from complete beginners who want a guided start, to experienced traders looking for faster analysis and multi-market access from a single account.",
+    ],
+  },
+  pros: {
+    heading: "Pros",
+    items: [
+      "AI market signals and automated trading help you move faster",
+      "One account covers crypto, forex, stocks, and commodities",
+      "Bank-grade security with SSL encryption and two-factor authentication",
+      "Low 350 CAD minimum deposit to get started",
+      "Clean, beginner-friendly interface with guided onboarding",
+      "24/7 professional support",
+    ],
+  },
+  cons: {
+    heading: "Cons",
+    items: [
+      "Trading carries real risk — you can lose the money you deposit",
+      "A 350 CAD minimum deposit is required to access live markets",
+      "AI signals and automation do not guarantee profits",
+      "Past performance does not guarantee future results",
+    ],
+  },
+  gettingStarted: {
+    heading: "Getting Started",
+    body: "A guided path from signup to your first trade — no complexity, no guesswork.",
+  },
+  faq: {
+    heading: "Common Questions",
+  },
+  verdict: {
+    heading: "Final Verdict",
+    body: [
+      "Cevsterflax is a legitimate, well-rounded AI trading platform with a low entry point, solid security, and broad market access. The interface is clean enough for beginners and capable enough for more experienced traders.",
+      "That said, this is still trading — and trading means risk. Only invest money you can comfortably afford to lose, start with the minimum deposit, and treat AI signals as a helpful tool rather than a guarantee of profit.",
+    ],
+    cta: { label: "Open Your Account", href: "/register" },
+  },
 } as const;
 
 /* ----------------------------------------------------- legal pages */
