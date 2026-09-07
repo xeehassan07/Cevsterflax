@@ -145,7 +145,7 @@ export default function BlogPostPage({ params }: Props) {
       />
       <article className="border-b border-line bg-base">
       {/* Header */}
-      <div className="border-b border-line bg-gradient-to-b from-brand/5 to-transparent">
+      <div className="border-b border-line bg-surface">
         <Container>
           <div className="flex flex-col gap-5 py-12 md:py-16">
             <a
