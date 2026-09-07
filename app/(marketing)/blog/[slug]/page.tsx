@@ -4,7 +4,7 @@ import { blogPosts, type BlogBlock } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, Clock } from "lucide-react";
 
 type Props = { params: { slug: string } };
 
@@ -22,26 +22,30 @@ export function generateMetadata({ params }: Props): Metadata {
   });
 }
 
+const slugify = (text: string) =>
+  text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
 function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case "h2":
-      return <h2 className="text-h2 text-ink">{block.text}</h2>;
+      return (
+        <h2 id={slugify(block.text)} className="scroll-mt-28 text-h2 text-ink">
+          {block.text}
+        </h2>
+      );
     case "ul":
       return (
-        <ul className="flex flex-col gap-2.5">
+        <ul className="flex flex-col gap-3">
           {block.items.map((item) => (
             <li key={item} className="flex items-start gap-3 text-body text-ink-muted">
-              <span
-                className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
-                aria-hidden
-              />
+              <Check className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden />
               <span>{item}</span>
             </li>
           ))}
         </ul>
       );
     default:
-      return <p className="text-body text-ink-muted">{block.text}</p>;
+      return <p className="text-body leading-relaxed text-ink-muted">{block.text}</p>;
   }
 }
 
@@ -49,41 +53,122 @@ export default function BlogPostPage({ params }: Props) {
   const post = blogPosts.find((p) => p.slug === params.slug);
   if (!post) notFound();
 
+  const sections = post.blocks.filter(
+    (b): b is Extract<BlogBlock, { type: "h2" }> => b.type === "h2",
+  );
+  const related = blogPosts.filter((p) => p.slug !== post.slug);
+
   return (
     <article className="border-b border-line bg-base">
-      <Container>
-        <div className="mx-auto flex max-w-3xl flex-col gap-6 py-16 md:py-20">
-          <a
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-small font-medium text-brand transition-colors hover:text-brand-hover"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden />
-            All guides
-          </a>
+      {/* Header */}
+      <div className="border-b border-line bg-gradient-to-b from-brand/5 to-transparent">
+        <Container>
+          <div className="mx-auto flex max-w-3xl flex-col gap-5 py-12 md:py-16">
+            <a
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-small font-medium text-brand transition-colors hover:text-brand-hover"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden />
+              All guides
+            </a>
 
-          <header className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-3 text-small text-ink-muted">
-              <span className="rounded-full border border-line bg-surface px-3 py-1 font-medium text-ink">
+              <span className="rounded-full border border-brand/20 bg-brand/10 px-3 py-1 font-semibold text-brand">
                 {post.category}
               </span>
-              <span>{post.readingTime}</span>
-              <span aria-hidden>·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-4 w-4" aria-hidden />
+                {post.readingTime}
+              </span>
+              <span aria-hidden className="text-ink-faint">
+                ·
+              </span>
               <time dateTime={post.date}>{post.dateLabel}</time>
             </div>
-            <h1 className="text-display text-ink text-balance">{post.title}</h1>
-            <p className="text-body text-ink-muted">{post.description}</p>
-          </header>
 
-          <div className="flex flex-col gap-5">
+            <h1 className="text-display text-ink">{post.title}</h1>
+            <p className="text-[1.125rem] leading-relaxed text-ink">{post.description}</p>
+          </div>
+        </Container>
+      </div>
+
+      {/* Body */}
+      <Container>
+        <div className="mx-auto flex max-w-3xl flex-col gap-8 py-12 md:py-16">
+          {/* Table of contents */}
+          {sections.length > 0 && (
+            <nav
+              aria-label="Table of contents"
+              className="rounded-card border border-line bg-surface p-6"
+            >
+              <p className="flex items-center gap-2 text-small font-semibold uppercase tracking-[0.14em] text-ink">
+                <BookOpen className="h-4 w-4 text-brand" aria-hidden />
+                In this guide
+              </p>
+              <ol className="mt-4 flex flex-col gap-2.5">
+                {sections.map((section, i) => (
+                  <li key={section.text}>
+                    <a
+                      href={`#${slugify(section.text)}`}
+                      className="group flex items-center gap-3 text-body text-ink-muted transition-colors hover:text-brand"
+                    >
+                      <span className="w-6 shrink-0 text-small font-semibold text-brand">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span>{section.text}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
+          {/* Content */}
+          <div className="flex flex-col gap-6">
             {post.blocks.map((block, i) => (
               <Block key={i} block={block} />
             ))}
           </div>
 
-          <div className="mt-4 flex flex-col items-start gap-4 rounded-card border border-brand/20 bg-brand/5 p-6">
+          {/* CTA */}
+          <div className="rounded-card border border-brand/20 bg-gradient-to-br from-brand/5 to-brand/10 p-6 md:p-8">
             <h2 className="text-h3 text-ink">{post.cta.title}</h2>
-            <Button href={post.cta.href}>{post.cta.label}</Button>
+            <div className="mt-5">
+              <Button href={post.cta.href} size="lg">
+                {post.cta.label}
+              </Button>
+            </div>
           </div>
+
+          {/* Related guides */}
+          {related.length > 0 && (
+            <aside className="border-t border-line pt-8">
+              <p className="text-small font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                Keep reading
+              </p>
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {related.map((r) => (
+                  <a
+                    key={r.slug}
+                    href={`/blog/${r.slug}`}
+                    className="group flex h-full flex-col gap-2 rounded-card border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card"
+                  >
+                    <span className="text-small font-medium text-brand">{r.category}</span>
+                    <h3 className="text-h3 text-ink transition-colors group-hover:text-brand">
+                      {r.title}
+                    </h3>
+                    <span className="mt-auto inline-flex items-center gap-1.5 text-small font-medium text-brand">
+                      Read guide
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden
+                      />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </aside>
+          )}
         </div>
       </Container>
     </article>
