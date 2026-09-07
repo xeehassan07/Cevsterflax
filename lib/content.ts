@@ -623,12 +623,30 @@ export const reviewsPage = {
   title: "Cevsterflax Review 2026",
   subtitle:
     "An in-depth, balanced look at the Cevsterflax trading platform — what it does well, what to watch out for, and who it's best suited to.",
+  badges: ["Bank-Grade Security", "24/7 Support", "350 CAD Minimum"],
   overview: {
     heading: "What Is Cevsterflax?",
     body: [
       "Cevsterflax is an AI-powered trading platform for crypto, forex, stocks, and commodities. It brings together real-time analytics, AI-assisted market signals, and automated trading inside a clean, browser-based interface designed to keep things simple.",
       "The platform is built to serve a wide range of traders — from complete beginners who want a guided start, to experienced traders looking for faster analysis and multi-market access from a single account.",
     ],
+  },
+  trust: {
+    heading: "Is Cevsterflax Legitimate?",
+    body: [
+      "Cevsterflax is built around transparency and security. Your data and funds are protected with SSL encryption and two-factor authentication, and every fee is shown before you confirm a transaction.",
+      "The platform publishes its full terms and privacy policy, and professional support is available 24/7. Honest risk disclosure matters here — Cevsterflax does not promise guaranteed profits, because no legitimate platform can.",
+    ],
+    points: [
+      "SSL encryption and two-factor authentication",
+      "Transparent fees — no hidden charges",
+      "24/7 professional support",
+      "Published terms and privacy policy",
+    ],
+  },
+  keyFacts: {
+    heading: "Key Facts At A Glance",
+    body: "The essentials, summarized — so you can compare without the fluff.",
   },
   pros: {
     heading: "Pros",
