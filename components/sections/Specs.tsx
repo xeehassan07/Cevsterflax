@@ -4,7 +4,7 @@ import {
   CreditCard,
   Headphones,
   MonitorSmartphone,
-  Target,
+  ShieldCheck,
   UserPlus,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -19,7 +19,7 @@ const ROW_ICONS = [
   BrainCircuit, // AI trading engine
   CreditCard, // Funding methods
   MonitorSmartphone, // Device access
-  Target, // Signal accuracy
+  ShieldCheck, // Account security
   CandlestickChart, // Markets
   UserPlus, // Onboarding
   Headphones, // Support

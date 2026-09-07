@@ -13,12 +13,12 @@ export const site = {
 } as const;
 
 export const meta = {
-  title: "Cevsterflax | AI-Powered Trading Platform",
+  title: "Cevsterflax | AI Trading Platform — Crypto, Forex & Stocks",
   description:
-    "Trade crypto, forex, and global markets with Cevsterflax. Real-time analytics, AI-assisted signals, and a platform built for speed and clarity.",
-  ogTitle: "Cevsterflax | AI-Powered Trading Platform",
+    "Trade crypto, forex, stocks, and commodities with Cevsterflax. AI-assisted signals, automated trading, bank-grade security, and a 350 CAD minimum deposit.",
+  ogTitle: "Cevsterflax | AI Trading Platform — Crypto, Forex & Stocks",
   ogDescription:
-    "Trade crypto, forex, and global markets with Cevsterflax. Real-time analytics, AI-assisted signals, and a platform built for speed and clarity.",
+    "Trade crypto, forex, stocks, and commodities with Cevsterflax. AI-assisted signals, automated trading, bank-grade security, and a 350 CAD minimum deposit.",
   ogImage:
     "https://cevsterflax-ai.com/static/img/platform/cevsterflax-trading-platform-mobile.png",
   canonical: "https://cevsterflax-ai.com/",
@@ -32,6 +32,7 @@ export const nav = {
     { label: "Home", href: "/" },
     { label: "Product", href: "/product" },
     { label: "Offer", href: "/offer" },
+    { label: "Guides", href: "/blog" },
     { label: "Reviews", href: "/cevsterflax-review-scam-legit" },
     { label: "Contact", href: "/contact" },
     { label: "FAQ", href: "/faq" },
@@ -42,9 +43,9 @@ export const nav = {
 /* ------------------------------------------------------------------ hero */
 export const hero = {
   eyebrow: "AI TRADING PLATFORM",
-  title: "Trade Smarter. Move Faster.",
+  title: "Trade Crypto, Forex & Stocks With AI",
   subtitle:
-    "A new standard in crypto and multi-market trading. Advanced security, transparent fees, AI-driven insights, and an interface that stays out of your way.",
+    "Cevsterflax brings AI-assisted signals, automated trading, and multi-market access together in one clean platform — so you can trade with clarity and confidence.",
   cta: { label: "Start trading — 350 CAD min.", href: "/register" },
   // Benefit checklist shown under the hero CTA (verbatim feature titles).
   points: [
@@ -77,10 +78,10 @@ export type Stat = {
 };
 
 export const stats: Stat[] = [
-  { value: 70, suffix: "+", label: "Currencies available" },
-  { value: 42, suffix: "m", label: "Verified users" },
-  { value: 440, prefix: "$", suffix: "m", label: "Trading volume" },
-  { value: 100, suffix: "+", label: "Countries supported" },
+  { value: 350, suffix: " CAD", label: "Minimum deposit" },
+  { value: 24, suffix: "/7", label: "Professional support" },
+  { value: 4, suffix: "", label: "Markets in one account" },
+  { value: 1, suffix: "–3", label: "Business-day withdrawals" },
 ];
 
 /* ------------------------------------------------------------- platform */
@@ -112,37 +113,37 @@ export type Feature = {
 export const features = {
   eyebrow: "WHY CEVSTERFLAX",
   h2: "Everything You Need To Trade With Confidence",
-  body: "Security, speed, and intelligence — combined in one clean platform designed for modern traders.",
+  body: "Security, speed, and intelligence — working together in one platform that keeps you in control.",
   items: [
     {
       icon: "shield",
       title: "Bank-Grade Security",
-      body: "SSL encryption, 2FA, and secure fund handling protect your data and capital at every step.",
+      body: "SSL encryption, two-factor authentication, and secure fund handling protect your account and capital at every step.",
     },
     {
       icon: "signal",
       title: "AI Market Signals",
-      body: "Accurate, real-time insights help you spot opportunities and make informed decisions faster.",
+      body: "Real-time AI-assisted insights help you spot opportunities and make informed decisions — without chasing the market.",
     },
     {
       icon: "bot",
       title: "Automated Trading",
-      body: "AI-powered bots work around the clock to execute strategies efficiently while you stay in control.",
+      body: "Configure AI bots to follow your strategy around the clock, while you stay in control of every trade.",
     },
     {
       icon: "globe",
       title: "Multi-Market Access",
-      body: "Trade crypto, forex, stocks, and commodities from a single unified environment.",
+      body: "Trade crypto, forex, stocks, and commodities from a single unified account — no switching platforms.",
     },
     {
       icon: "zap",
       title: "Low-Latency Execution",
-      body: "Optimized infrastructure delivers stable order execution even during peak market activity.",
+      body: "Optimized infrastructure keeps order execution stable and responsive, even during busy market hours.",
     },
     {
       icon: "layout",
       title: "Clean Interface",
-      body: "Minimal design that reduces noise so you can focus on strategy, not navigation.",
+      body: "A minimal, focused design that removes the clutter so you can concentrate on your strategy.",
     },
   ] satisfies Feature[],
 } as const;
@@ -258,72 +259,6 @@ export const funding = {
   label: "SECURE PAYMENTS ACCEPTED",
 } as const;
 
-/* ------------------------------------------------------------ partners */
-export type Partner = { src: string; alt: string };
-
-export const partners = {
-  eyebrow: "TRUSTED INFRASTRUCTURE",
-  h2: "Built On Industry-Standard Partners",
-  items: [
-    { src: "/static/img/partners/partner-1.svg", alt: "Coinbase — technology infrastructure partner" },
-    { src: "/static/img/partners/partner-2.svg", alt: "TradingView — market data partner" },
-    { src: "/static/img/partners/partner-3.svg", alt: "MetaTrader — trading platform partner" },
-    { src: "/static/img/partners/partner-4.svg", alt: "Visa — payment processing partner" },
-    { src: "/static/img/partners/partner-5.svg", alt: "Mastercard — payment processing partner" },
-    { src: "/static/img/partners/partner-6.svg", alt: "PayPal — payment processing partner" },
-    { src: "/static/img/partners/partner-7.svg", alt: "Global banking network partner" },
-    { src: "/static/img/partners/partner-8.svg", alt: "Financial security compliance partner" },
-  ] satisfies Partner[],
-} as const;
-
-/* ------------------------------------------------------------- reviews */
-export type Review = {
-  quote: string;
-  initials: string;
-  name: string;
-  role: string;
-  stars: number;
-};
-
-export const reviews = {
-  eyebrow: "REVIEWS",
-  h2: "What Traders Are Saying",
-  items: [
-    {
-      quote:
-        "Registration took minutes, fees are transparent, and support actually responds. Smooth, reliable experience — a platform I'm happy to stick with.",
-      initials: "OR",
-      name: "Oliver Reed",
-      role: "Independent trader",
-      stars: 5,
-    },
-    {
-      quote:
-        "Finally tried crypto trading here — no regrets. Setup was quick, everything explained clearly. Solid choice especially if you're just getting started.",
-      initials: "AM",
-      name: "Anna Mitchell",
-      role: "Crypto enthusiast",
-      stars: 5,
-    },
-    {
-      quote:
-        "Stable and dependable. Account opening was simple, terms were clear, and the team knows their stuff. Surprisingly comfortable trading experience.",
-      initials: "DK",
-      name: "Daniel Kim",
-      role: "Digital assets operator",
-      stars: 5,
-    },
-    {
-      quote:
-        "Trading no longer feels overwhelming. Simple signup, clear fees, and support when I need it. As a beginner, that makes all the difference.",
-      initials: "LP",
-      name: "Laura Price",
-      role: "Private investor",
-      stars: 5,
-    },
-  ] satisfies Review[],
-} as const;
-
 /* ---------------------------------------------------------------- faq */
 export type FaqItem = { question: string; answer: string };
 
@@ -332,29 +267,34 @@ export const faq = {
   h2: "Common Questions",
   items: [
     {
-      question: "How Do I Get Started?",
+      question: "Is Cevsterflax safe and legitimate?",
       answer:
-        "Create an account with your basic details, complete a short verification step, and deposit the minimum of 350 CAD. You'll unlock the full platform — live charts, trading tools, and guided onboarding.",
+        "Yes. Cevsterflax uses SSL encryption, two-factor authentication, and secure payment processing. Fees are shown before every transaction, and our terms and privacy policy are published on the site. Like all trading, results are not guaranteed — you should only invest what you can afford to lose.",
     },
     {
-      question: "Is My Money And Data Safe?",
+      question: "How much money do I need to start trading?",
       answer:
-        "We use SSL encryption, two-factor authentication, and secure processing through trusted providers. Your personal data is handled under strict security policies at every level.",
+        "The minimum deposit is 350 CAD. You can fund your account by bank transfer, card, or e-wallet. There are no hidden fees, and any withdrawal charges or timelines are shown upfront before you confirm.",
     },
     {
-      question: "When Can I Withdraw Profits?",
+      question: "Can beginners trade on Cevsterflax?",
       answer:
-        "Request withdrawals anytime from your dashboard. Processing usually takes 1–3 business days. Applicable fees and timelines are always shown upfront — no surprises.",
+        "Yes. Cevsterflax is designed for beginners and experienced traders alike. Guided onboarding, simple tutorials, and AI-assisted tools help you learn at your own pace, with 24/7 support if you need it.",
     },
     {
-      question: "Do I Need Trading Experience?",
+      question: "What markets can I trade?",
       answer:
-        "Not at all. Guided onboarding, simple tutorials, and AI-assisted tools help you learn at your own pace. Whether you're new or experienced, support is available 24/7.",
+        "You can trade cryptocurrencies, forex, global stocks, and commodities from a single account. Real-time data and integrated analytics support both manual and automated trading strategies.",
     },
     {
-      question: "What Markets Can I Trade?",
+      question: "How do withdrawals work?",
       answer:
-        "Access cryptocurrencies, forex, global stocks, and commodities from one interface. Real-time data, integrated analytics, and support for both manual and automated strategies.",
+        "Request a withdrawal anytime from your dashboard. Processing usually takes 1–3 business days depending on your payment method. Applicable fees and timelines are always shown before you confirm.",
+    },
+    {
+      question: "Does Cevsterflax support automated trading?",
+      answer:
+        "Yes. You can configure AI-assisted bots with your own risk preferences and let them follow your strategy around the clock, or trade manually — and switch between the two at any time.",
     },
   ] satisfies FaqItem[],
 } as const;
@@ -369,21 +309,12 @@ export const specs = {
     { item: "AI Trading Engine", detail: "Advanced market analysis powered by machine learning" },
     { item: "Funding Methods", detail: "Credit cards, bank transfers, PayPal, e-wallets" },
     { item: "Device Access", detail: "Web, tablet, and mobile — fully responsive" },
-    { item: "Signal Accuracy", detail: "Up to 85% on supported AI strategies" },
+    { item: "Account Security", detail: "SSL encryption and two-factor authentication" },
     { item: "Markets", detail: "Crypto, forex, stocks, commodities" },
     { item: "Onboarding", detail: "Fast account setup with guided verification" },
     { item: "Support", detail: "Professional 24/7 assistance — Contact us" },
   ] satisfies Spec[],
   contact: { label: "Contact us", href: "/contact" },
-} as const;
-
-/* --------------------------------------------------------- rating badge */
-export const rating = {
-  eyebrow: "TRUSTED",
-  h3: "Cevsterflax Reviews",
-  score: "4.7",
-  stars: 5,
-  body: "342 reviews · Based on 1,842 ratings",
 } as const;
 
 /* --------------------------------------------------------- final CTA band */
@@ -456,6 +387,7 @@ export const footer = {
       links: [
         { label: "Product", href: "/product" },
         { label: "Offer", href: "/offer" },
+        { label: "Guides", href: "/blog" },
         { label: "FAQ", href: "/faq" },
       ],
     },
@@ -764,3 +696,191 @@ export const termsPage: {
     },
   ],
 };
+
+/* ------------------------------------------------------------------ blog */
+export type BlogBlock =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "ul"; items: string[] };
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string; // ISO date for <time dateTime>
+  dateLabel: string; // human-readable date
+  readingTime: string;
+  category: string;
+  cta: { title: string; label: string; href: string };
+  blocks: BlogBlock[];
+};
+
+export const blog = {
+  eyebrow: "Guides",
+  title: "Trading Guides & Market Education",
+  subtitle:
+    "Clear, honest explainers on AI trading, crypto, and multi-market investing — written to help you trade with confidence.",
+} as const;
+
+export const blogPosts: BlogPost[] = [
+  {
+    slug: "how-ai-trading-works",
+    title: "How Does AI Trading Work? A Plain-English Guide",
+    description:
+      "A jargon-free look at how AI trading platforms work — what signals and automation can do, what they can't, and how to use them responsibly.",
+    date: "2026-09-07",
+    dateLabel: "September 7, 2026",
+    readingTime: "6 min read",
+    category: "AI Trading",
+    cta: {
+      title: "Ready to put AI-assisted tools to work?",
+      label: "Open your account",
+      href: "/register",
+    },
+    blocks: [
+      {
+        type: "p",
+        text: "AI trading sounds futuristic — and in some ways it is. But the core idea is simpler than most people expect: software looks at market data, finds patterns, and helps you act on them faster than you could on your own. Here's how it actually works.",
+      },
+      { type: "h2", text: "What AI trading actually is" },
+      {
+        type: "p",
+        text: "AI trading uses machine-learning models to scan price data, volume, and market movements. The goal isn't to predict the future with certainty — it's to surface signals worth your attention, so you can make decisions with more context and less guesswork.",
+      },
+      { type: "h2", text: "What AI signals do" },
+      {
+        type: "p",
+        text: "Most AI trading tools focus on a few practical jobs:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Spotting patterns across large amounts of market data, quickly",
+          "Flagging entry and exit points based on your strategy",
+          "Automating orders so they execute at the right moment",
+          "Monitoring markets around the clock when you can't",
+        ],
+      },
+      { type: "h2", text: "What AI trading cannot do" },
+      {
+        type: "p",
+        text: "This is the part most people get wrong. AI does not guarantee profits, and no honest platform will claim it does. Markets are influenced by news, sentiment, and events that no model can fully predict. Treat AI as a helpful tool, not a crystal ball.",
+      },
+      {
+        type: "ul",
+        items: [
+          "It cannot guarantee returns or remove risk",
+          "It cannot predict sudden market-moving events",
+          "It still needs a human to set strategy and manage risk",
+        ],
+      },
+      { type: "h2", text: "How to use AI trading responsibly" },
+      {
+        type: "p",
+        text: "Start small, set clear risk limits, and review your settings regularly. The best approach is to treat automation as a way to save time and stay disciplined — while keeping full control over what you trade and how much you risk.",
+      },
+      { type: "h2", text: "The bottom line" },
+      {
+        type: "p",
+        text: "AI trading is a tool, not a shortcut to guaranteed returns. Used responsibly, it can help you trade with more speed and consistency. The key is understanding what it can and can't do before you start.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-start-trading-crypto",
+    title: "How to Start Trading Crypto: A Step-by-Step Guide",
+    description:
+      "New to crypto? This beginner-friendly guide walks through the essentials — from choosing a platform to placing your first trade and managing risk.",
+    date: "2026-09-07",
+    dateLabel: "September 7, 2026",
+    readingTime: "7 min read",
+    category: "Beginner",
+    cta: {
+      title: "Start with a guided platform built for beginners",
+      label: "Create your account",
+      href: "/register",
+    },
+    blocks: [
+      {
+        type: "p",
+        text: "Getting started with crypto trading doesn't have to be overwhelming. Follow these steps and you'll have a clear path from signing up to placing your first trade — with your risk under control.",
+      },
+      { type: "h2", text: "1. Understand the basics before you fund anything" },
+      {
+        type: "p",
+        text: "Take time to learn what cryptocurrencies are, how markets move, and what drives prices. The more you understand before you deposit, the calmer and more deliberate your first trades will be.",
+      },
+      { type: "h2", text: "2. Choose a platform that fits your level" },
+      {
+        type: "p",
+        text: "Look for a platform with a clean interface, clear fees, and solid security such as SSL encryption and two-factor authentication. If you're new, guided onboarding and 24/7 support matter more than a long list of advanced features.",
+      },
+      { type: "h2", text: "3. Start with a small, affordable amount" },
+      {
+        type: "p",
+        text: "Only deposit money you can comfortably afford to lose. Starting small lets you learn how the platform works without putting real financial pressure on your decisions.",
+      },
+      { type: "h2", text: "4. Place your first trade with a plan" },
+      {
+        type: "p",
+        text: "Decide in advance how much you're willing to risk and where you'll take profit or cut losses. A simple plan keeps emotions out of the equation.",
+      },
+      { type: "h2", text: "5. Review and keep learning" },
+      {
+        type: "p",
+        text: "Check your results regularly, adjust your approach, and keep building your knowledge. Consistent learning matters more than chasing quick wins.",
+      },
+      { type: "h2", text: "A final word on risk" },
+      {
+        type: "p",
+        text: "Crypto prices can move fast in both directions. Never trade with money you need, and never expect guaranteed returns. Treat your first months as a learning experience.",
+      },
+    ],
+  },
+  {
+    slug: "crypto-vs-forex-vs-stocks",
+    title: "Crypto vs Forex vs Stocks: Which Market Should You Trade?",
+    description:
+      "Crypto, forex, or stocks — where should a new trader start? A balanced comparison of risk, volatility, and how each market works.",
+    date: "2026-09-07",
+    dateLabel: "September 7, 2026",
+    readingTime: "6 min read",
+    category: "Education",
+    cta: {
+      title: "Trade all three markets from one account",
+      label: "Explore the platform",
+      href: "/register",
+    },
+    blocks: [
+      {
+        type: "p",
+        text: "Crypto, forex, and stocks each work differently, and each comes with its own risk profile. Here's a straightforward comparison to help you decide where to begin.",
+      },
+      { type: "h2", text: "Cryptocurrency" },
+      {
+        type: "p",
+        text: "Crypto markets run 24/7 and are known for high volatility — prices can swing sharply in short periods. That creates opportunity, but it also means higher risk. Crypto suits traders who are comfortable with fast movement and can watch positions closely.",
+      },
+      { type: "h2", text: "Forex" },
+      {
+        type: "p",
+        text: "Forex is the world's largest market by trading volume, focused on currency pairs like EUR/USD or GBP/USD. It's highly liquid and trades nearly around the clock on weekdays. Movements are often smaller than crypto, but leverage can amplify both gains and losses.",
+      },
+      { type: "h2", text: "Stocks" },
+      {
+        type: "p",
+        text: "Stocks represent ownership in companies and tend to be driven by earnings, news, and the broader economy. They trade during set market hours, which can make them easier to follow for beginners who prefer a structured schedule.",
+      },
+      { type: "h2", text: "Which should you choose first?" },
+      {
+        type: "p",
+        text: "There's no single right answer — it depends on your goals, time, and risk tolerance. Many traders start with one market they understand well, then expand. A multi-market platform lets you learn one at a time without switching providers.",
+      },
+      { type: "h2", text: "The real key isn't the market — it's risk" },
+      {
+        type: "p",
+        text: "Whatever you trade, the fundamentals are the same: start small, set limits, and never risk money you can't afford to lose. The market you choose matters less than the discipline you bring to it.",
+      },
+    ],
+  },
+];

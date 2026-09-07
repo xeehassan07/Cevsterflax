@@ -8,11 +8,8 @@ import Features from "@/components/sections/Features";
 import LiveMarkets from "@/components/sections/LiveMarkets";
 import GettingStarted from "@/components/sections/GettingStarted";
 import Funding from "@/components/sections/Funding";
-import Partners from "@/components/sections/Partners";
-import Reviews from "@/components/sections/Reviews";
 import Faq from "@/components/sections/Faq";
 import Specs from "@/components/sections/Specs";
-import RatingBadge from "@/components/sections/RatingBadge";
 import FinalCta from "@/components/sections/FinalCta";
 
 export const metadata: Metadata = pageMetadata({
@@ -63,9 +60,6 @@ export default function Home() {
       <LiveMarkets />
       <GettingStarted />
       <Funding />
-      <Partners />
-      <Reviews />
-      <RatingBadge />
       <Specs />
       <Faq />
       <FinalCta />
