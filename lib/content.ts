@@ -413,33 +413,52 @@ export const footer = {
 
 /* ------------------------------------------------------ product page */
 export const productPage = {
-  eyebrow: "Product",
-  title: "Digital Analytics Built For Traders",
-  subtitle: "One platform. Every market. Tools that keep up with you.",
+  eyebrow: "Trading Platform",
+  title: "The AI Trading Platform For Crypto, Forex & Stocks",
+  subtitle:
+    "Real-time charts, AI-assisted signals, and automated trading — in one secure account across crypto, forex, stocks, and commodities.",
   features: [
     {
       title: "Real-Time Charts",
-      body: "Live price feeds, advanced indicators, and market depth across all supported assets.",
+      body: "Live price feeds, advanced indicators, and market depth across crypto, forex, and stocks.",
     },
     {
       title: "AI Signal Engine",
-      body: "Machine-learning models surface high-probability setups with clear entry and exit context.",
+      body: "Machine-learning models surface potential setups with clear entry and exit context.",
     },
     {
       title: "Automation Suite",
-      body: "Configure bots with custom risk parameters — set it and monitor, or trade manually side by side.",
+      body: "Configure automated trading with custom risk parameters — or trade manually, side by side.",
     },
     {
       title: "Risk Controls",
-      body: "Stop-loss, take-profit, and position sizing tools integrated into every workflow.",
+      body: "Stop-loss, take-profit, and position-sizing tools integrated into every workflow.",
     },
     {
       title: "Portfolio Tracker",
-      body: "Unified view of holdings, P&L, and allocation across crypto and traditional markets.",
+      body: "A unified view of holdings, P&L, and allocation across crypto and traditional markets.",
     },
     {
       title: "Learning Hub",
       body: "Guided tutorials and market explainers for beginners and intermediate traders alike.",
+    },
+  ],
+  markets: [
+    {
+      title: "Cryptocurrency",
+      body: "BTC, ETH, and leading altcoins on markets that run 24/7.",
+    },
+    {
+      title: "Forex",
+      body: "Major, minor, and exotic currency pairs in a clean, professional interface.",
+    },
+    {
+      title: "Stocks",
+      body: "Shares in leading companies, tracked alongside your whole portfolio.",
+    },
+    {
+      title: "Commodities",
+      body: "Gold, silver, and energy markets to diversify beyond digital assets.",
     },
   ],
   cta: { label: "Try Cevsterflax free", href: "/register" },
