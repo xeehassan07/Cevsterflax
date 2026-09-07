@@ -36,7 +36,7 @@ export default function ReviewsPage() {
               </span>
             </Reveal>
             <Reveal>
-              <h1 className="text-display text-white">{reviewsPage.title}</h1>
+              <h1 className="text-h2 text-white">{reviewsPage.title}</h1>
             </Reveal>
             <Reveal>
               <p className="max-w-2xl text-body text-white/85">{reviewsPage.subtitle}</p>
