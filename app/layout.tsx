@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -46,6 +46,10 @@ export const metadata: Metadata = {
   verification: {
     google: "mBbXnheEOlew0i6_8P-NtPa5PqCrHwG6lDtHMHvU3rI",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#013F9F",
 };
 
 export default function RootLayout({

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import Logo from "@/components/ui/Logo";
@@ -65,19 +65,24 @@ export default function Header() {
 
         <button
           type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
           className="grid h-10 w-10 place-items-center rounded-control border border-line text-ink md:hidden"
         >
-          <Menu className="h-5 w-5" aria-hidden />
+          {open ? (
+            <X className="h-5 w-5" aria-hidden />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden />
+          )}
         </button>
       </nav>
 
       {/* Mobile full-screen overlay menu */}
       <div
         id="mobile-menu"
+        onClick={() => setOpen(false)}
         className={cn(
           "fixed inset-0 top-16 z-40 flex flex-col bg-base md:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",

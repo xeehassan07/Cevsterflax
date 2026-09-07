@@ -539,6 +539,11 @@ export const registerPage = {
   eyebrow: "Get started",
   title: "Open Your Trading Account",
   subtitle: "Join thousands of traders. Minimum deposit 350 CAD.",
+  perks: [
+    "Full platform access — live charts, AI-assisted signals, automation",
+    "One secure account across crypto, forex, stocks & commodities",
+    "350 CAD minimum deposit to get started",
+  ],
   form: {
     heading: "Enter Your Details Below",
     button: "Create free account",
