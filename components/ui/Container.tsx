@@ -8,7 +8,7 @@ type ContainerProps = {
   id?: string;
 };
 
-/** Centred page container — max 1200px with responsive gutters. */
+/** Centred page container - max 1200px with responsive gutters. */
 export default function Container({
   as: Comp = "div",
   className,

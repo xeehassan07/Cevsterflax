@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ---------------------------------------------------------------------------
-   Design tokens (single source of truth — mirrored in tailwind.config.ts)
+   Design tokens (single source of truth - mirrored in tailwind.config.ts)
 --------------------------------------------------------------------------- */
 :root {
   --base: #f7f8fa;

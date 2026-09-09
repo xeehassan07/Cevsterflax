@@ -50,8 +50,8 @@ export async function POST(request: Request) {
 
   try {
     // The CRM expects a JSON body with these exact fields, and it always
-    // answers HTTP 200 — the real outcome is in the JSON body's `status`
-    // field — so we parse the body instead of trusting res.ok.
+    // answers HTTP 200 - the real outcome is in the JSON body's `status`
+    // field - so we parse the body instead of trusting res.ok.
     const payload = {
       firstName: lead.fname,
       lastName: lead.lname,
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
 
     const forwardHeaders: Record<string, string> = { "Content-Type": "application/json" };
     if (ip && ip !== "unknown") {
-      // Forward the real client IP — the CRM (Affilix) flags datacenter IPs
+      // Forward the real client IP - the CRM (Affilix) flags datacenter IPs
       // like Vercel's as fraud, so it must see the visitor's IP instead.
       forwardHeaders["X-Forwarded-For"] = ip;
       forwardHeaders["X-Real-IP"] = ip;
@@ -97,7 +97,7 @@ export async function POST(request: Request) {
     }
 
     // CRM answered 200 but rejected the lead (validation, duplicate, etc.).
-    // Log only status/message — never the full body, which echoes PII.
+    // Log only status/message - never the full body, which echoes PII.
     console.error(
       "[lead] CRM rejected lead",
       maskLead(lead),

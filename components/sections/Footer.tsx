@@ -13,7 +13,7 @@ export default function Footer() {
             <div className="flex flex-col items-start gap-4">
               <a
                 href={site.url}
-                aria-label="Cevsterflax — home"
+                aria-label="Cevsterflax - home"
                 className="rounded-control"
               >
                 <Logo />

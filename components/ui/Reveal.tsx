@@ -51,8 +51,8 @@ export function useInViewOnce<T extends HTMLElement>(margin = "-80px") {
 /**
  * Fade-and-rise on scroll (16px, 400ms), staggered via `delay`.
  *
- * Starts visible so the server-rendered HTML — and any no-JS / broken-JS
- * rendering — always shows the content. On mount, only elements that begin
+ * Starts visible so the server-rendered HTML - and any no-JS / broken-JS
+ * rendering - always shows the content. On mount, only elements that begin
  * below the fold are hidden and then revealed on scroll; above-the-fold
  * content is never hidden, so the page can never render blank.
  */

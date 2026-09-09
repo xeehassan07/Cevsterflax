@@ -40,7 +40,7 @@ export default function Header() {
       >
         <a
           href={site.url}
-          aria-label="Cevsterflax — home"
+          aria-label="Cevsterflax - home"
           className="rounded-control"
         >
           <Logo />

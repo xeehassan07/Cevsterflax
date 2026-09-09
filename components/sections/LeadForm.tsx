@@ -230,7 +230,7 @@ export default function LeadForm({ source, className }: LeadFormProps) {
     >
       <p className="text-h3 text-ink">{copy.heading}</p>
 
-      {/* Honeypot — hidden from humans, filled by bots. */}
+      {/* Honeypot - hidden from humans, filled by bots. */}
       <input
         type="text"
         name="website"
