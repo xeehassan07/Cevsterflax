@@ -134,9 +134,29 @@ export default function LeadForm({ source, className }: LeadFormProps) {
   }, []);
 
   // Detect the visitor's country from their IP and preselect the matching dial code.
+  // The result is cached per-session so repeat page views skip the network round-trip.
   useEffect(() => {
     let cancelled = false;
+    const CACHE_KEY = "cevsterflax:country-iso";
+
+    const applyIso = (iso: string) => {
+      const entry = form.phone.codes.find((c) => c.iso === iso.toUpperCase());
+      if (!entry) return false;
+      setSelectedIso(entry.iso);
+      setValues((v) => ({ ...v, phone_country: entry.dial }));
+      return true;
+    };
+
     (async () => {
+      // 1. Reuse the cached country when available (avoids a fetch per page view).
+      try {
+        const cached = sessionStorage.getItem(CACHE_KEY);
+        if (cached && applyIso(cached)) return;
+      } catch {
+        // storage unavailable (private mode) - fall through to the network
+      }
+
+      // 2. Otherwise resolve the country from the visitor's IP.
       for (const url of ["https://ipwho.is/", "https://ipapi.co/json/"]) {
         if (cancelled) return;
         try {
@@ -145,10 +165,12 @@ export default function LeadForm({ source, className }: LeadFormProps) {
           const data = await res.json();
           const iso = typeof data?.country_code === "string" ? data.country_code : "";
           if (!iso) continue;
-          const entry = form.phone.codes.find((c) => c.iso === iso.toUpperCase());
-          if (entry) {
-            setSelectedIso(entry.iso);
-            setValues((v) => ({ ...v, phone_country: entry.dial }));
+          if (applyIso(iso)) {
+            try {
+              sessionStorage.setItem(CACHE_KEY, iso.toUpperCase());
+            } catch {
+              // ignore write failures
+            }
           }
           return;
         } catch {
