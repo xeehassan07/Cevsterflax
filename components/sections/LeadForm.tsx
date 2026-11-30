@@ -50,6 +50,7 @@ const INITIAL: LeadInput = {
   utm_term: "",
   utm_content: "",
   referrer: "",
+  offerWebsite: "",
 };
 
 const REQUIRED_FIELDS = ["fname", "lname", "email", "fullphone"] as const;
@@ -65,6 +66,7 @@ const HIDDEN_FIELDS: Array<keyof LeadInput> = [
   "utm_term",
   "utm_content",
   "referrer",
+  "offerWebsite",
 ];
 
 export default function LeadForm({ source, className }: LeadFormProps) {
@@ -126,6 +128,7 @@ export default function LeadForm({ source, className }: LeadFormProps) {
     set("form_token", params.get("form_token"));
     set("only_countries", params.get("only_countries"));
     set("referrer", document.referrer || null);
+    set("offerWebsite", window.location.href);
 
     if (Object.keys(patch).length > 0) {
       setValues((v) => ({ ...v, ...patch }));
