@@ -1,0 +1,39 @@
+name: Deploy to Vercel
+
+# Reusable production deploy pipeline.
+# Runs automatically on every push to `main`, and can also be triggered
+# manually from the GitHub UI (Actions -> "Deploy to Vercel" -> Run workflow).
+#
+# Required GitHub repository secrets (set once, reused forever):
+#   VERCEL_TOKEN        -> https://vercel.com/account/tokens  (create a token)
+#   VERCEL_ORG_ID       -> Vercel team ID (e.g. "team_...")
+#   VERCEL_PROJECT_ID   -> Vercel project ID (e.g. "prj_...")
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Deploy to Vercel (production)
+        run: npx --yes vercel@latest deploy --prod --yes
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
