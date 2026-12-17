@@ -47,10 +47,10 @@ export default function Header() {
           <Logo />
         </a>
 
-        {/* Full nav only from lg (1024px) up: between 768-1024px the 7 links
-            plus logo and CTA overflow the header and touch each other, so the
-            burger menu takes over until there is real room. */}
-        <ul className="hidden items-center gap-8 lg:flex">
+        {/* Full nav from 992px up: below that the 7 links plus logo and CTA
+            overflow the header and touch each other, so the burger menu takes
+            over until there is real room. */}
+        <ul className="hidden items-center gap-8 min-[992px]:flex">
           {nav.links.map((link) => (
             <li key={link.label}>
               <a
@@ -63,7 +63,7 @@ export default function Header() {
           ))}
         </ul>
 
-        <div className="hidden lg:block">
+        <div className="hidden min-[992px]:block">
           <Button href={nav.cta.href}>{nav.cta.label}</Button>
         </div>
 
@@ -73,7 +73,7 @@ export default function Header() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="grid h-10 w-10 place-items-center rounded-control border border-line text-ink lg:hidden"
+          className="grid h-10 w-10 place-items-center rounded-control border border-line text-ink min-[992px]:hidden"
         >
           {open ? (
             <X className="h-5 w-5" aria-hidden />
@@ -94,7 +94,7 @@ export default function Header() {
         id="mobile-menu"
         onClick={() => setOpen(false)}
         className={cn(
-          "fixed inset-0 top-16 z-40 flex flex-col bg-base lg:hidden",
+          "fixed inset-0 top-16 z-40 flex flex-col bg-base min-[992px]:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
           "transition-opacity duration-300",
         )}
