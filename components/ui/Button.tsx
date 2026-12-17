@@ -8,6 +8,9 @@ type ButtonProps = {
   variant?: Variant;
   size?: Size;
   href?: string;
+  /** Only applied when `href` is set (renders an <a>). */
+  target?: string;
+  rel?: string;
   icon?: ReactNode;
   iconPosition?: "left" | "right";
   className?: string;
@@ -38,6 +41,8 @@ export default function Button({
   variant = "primary",
   size = "md",
   href,
+  target,
+  rel,
   icon,
   iconPosition = "left",
   className,
@@ -57,7 +62,7 @@ export default function Button({
 
   if (href) {
     return (
-      <a href={href} className={classes}>
+      <a href={href} target={target} rel={rel} className={classes}>
         {content}
       </a>
     );

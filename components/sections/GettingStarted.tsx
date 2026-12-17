@@ -53,7 +53,12 @@ export default function GettingStarted() {
           </Reveal>
 
           <Reveal className="text-center">
-            <Button href={steps.cta.href} size="lg">
+            <Button
+              href={steps.cta.href}
+              size="lg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {steps.cta.label}
             </Button>
           </Reveal>

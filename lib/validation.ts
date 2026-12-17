@@ -26,11 +26,19 @@ export type LeadInput = {
   utm_term: string;
   utm_content: string;
   referrer: string;
-  offerWebsite: string;
 };
 
-/** Fully-parsed payload sent to the CRM (form_source appended at submit). */
-export type LeadPayload = LeadInput & { form_source: string };
+/**
+ * Fully-parsed payload sent to the CRM. form_source is appended at submit;
+ * the custom fields carry campaign data read from window.location at submit
+ * time (custom1 = domain, custom2 = full page URL, custom3 = "a").
+ */
+export type LeadPayload = LeadInput & {
+  form_source: string;
+  custom1: string;
+  custom2: string;
+  custom3: string;
+};
 
 /** Field-level error map: key → message. Empty when every field is valid. */
 export type FieldErrors = Partial<Record<keyof LeadInput, string>>;
@@ -92,8 +100,10 @@ export function coerceLead(body: unknown): LeadPayload {
     utm_term: asString(o.utm_term),
     utm_content: asString(o.utm_content),
     referrer: asString(o.referrer),
-    offerWebsite: asString(o.offerWebsite),
     form_source: asString(o.form_source),
+    custom1: asString(o.custom1),
+    custom2: asString(o.custom2),
+    custom3: asString(o.custom3) || "a",
   };
 }
 

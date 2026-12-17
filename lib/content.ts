@@ -236,7 +236,7 @@ export const steps = {
       body: "Enter the market with live charts, tools, and support whenever you need it.",
     },
   ] satisfies Step[],
-  cta: { label: "Open account now", href: "/register" },
+  cta: { label: "Open account now", href: "https://vectorai360.com/" },
 } as const;
 
 /* -------------------------------------------------------- funding / pay */

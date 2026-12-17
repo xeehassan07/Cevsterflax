@@ -58,7 +58,9 @@ export async function POST(request: Request) {
       email: lead.email,
       phone: `${lead.phone_country}${lead.fullphone.replace(/\D/g, "")}`,
       offerName: "cevsterflaxai-site",
-      offerWebsite: lead.offerWebsite,
+      custom1: lead.custom1,
+      custom2: lead.custom2,
+      custom3: lead.custom3,
     };
 
     const forwardHeaders: Record<string, string> = { "Content-Type": "application/json" };
