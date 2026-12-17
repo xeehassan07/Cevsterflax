@@ -28,17 +28,17 @@ export default function Header() {
   return (
     <>
       <header
-      className={cn(
-        "sticky top-0 z-50 transition-colors duration-300",
-        scrolled
-          ? "border-b border-line bg-base/85 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent",
-      )}
-    >
-      <nav
-        aria-label="Main"
-        className="mx-auto flex h-16 w-full max-w-page items-center justify-between px-5 sm:px-8 lg:h-[72px] lg:px-6"
+        className={cn(
+          "sticky top-0 z-50 transition-colors duration-300",
+          scrolled
+            ? "border-b border-line bg-base/85 backdrop-blur-md"
+            : "border-b border-transparent bg-transparent",
+        )}
       >
+        <nav
+          aria-label="Main"
+          className="mx-auto flex h-16 w-full max-w-page items-center justify-between px-5 sm:px-8 lg:h-[72px] lg:px-6"
+        >
         <a
           href={site.url}
           aria-label="Cevsterflax - home"
@@ -47,7 +47,10 @@ export default function Header() {
           <Logo />
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        {/* Full nav only from lg (1024px) up: between 768-1024px the 7 links
+            plus logo and CTA overflow the header and touch each other, so the
+            burger menu takes over until there is real room. */}
+        <ul className="hidden items-center gap-8 lg:flex">
           {nav.links.map((link) => (
             <li key={link.label}>
               <a
@@ -60,7 +63,7 @@ export default function Header() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Button href={nav.cta.href}>{nav.cta.label}</Button>
         </div>
 
@@ -70,7 +73,7 @@ export default function Header() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="grid h-10 w-10 place-items-center rounded-control border border-line text-ink md:hidden"
+          className="grid h-10 w-10 place-items-center rounded-control border border-line text-ink lg:hidden"
         >
           {open ? (
             <X className="h-5 w-5" aria-hidden />
@@ -91,7 +94,7 @@ export default function Header() {
         id="mobile-menu"
         onClick={() => setOpen(false)}
         className={cn(
-          "fixed inset-0 top-16 z-40 flex flex-col bg-base md:hidden",
+          "fixed inset-0 top-16 z-40 flex flex-col bg-base lg:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
           "transition-opacity duration-300",
         )}
