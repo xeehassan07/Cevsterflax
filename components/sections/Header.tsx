@@ -26,7 +26,8 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header
+    <>
+      <header
       className={cn(
         "sticky top-0 z-50 transition-colors duration-300",
         scrolled
@@ -78,8 +79,14 @@ export default function Header() {
           )}
         </button>
       </nav>
+      </header>
 
-      {/* Mobile full-screen overlay menu */}
+      {/* Mobile full-screen overlay menu - rendered OUTSIDE the <header> so the
+         header's backdrop-blur (applied when scrolled) cannot turn the header
+         into the containing block for this fixed-position overlay. Inside the
+         header, `inset-0` would resolve against the header strip, the overlay
+         would lose its viewport-sized background, and the menu items would
+         paint over the page text. */}
       <div
         id="mobile-menu"
         onClick={() => setOpen(false)}
@@ -110,6 +117,6 @@ export default function Header() {
           </Button>
         </div>
       </div>
-    </header>
+    </>
   );
 }
