@@ -9,9 +9,11 @@ import {
   type LeadInput,
 } from "@/lib/validation";
 import { form, hero, finalCta, registerPage, offerPage } from "@/lib/content";
+import { countries } from "@/lib/countries";
 import { cn } from "@/lib/cn";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
+import CountryPicker from "@/components/ui/CountryPicker";
 import PaymentBadges from "@/components/ui/PaymentBadges";
 
 type LeadFormProps = {
@@ -24,14 +26,7 @@ type Status = "idle" | "submitting" | "error";
 const MIN_SUBMIT_MS = 2000;
 
 const defaultIso = form.phone.defaultIso;
-const defaultDial =
-  form.phone.codes.find((c) => c.iso === defaultIso)?.dial ?? "+1";
-
-/** Convert a 2-letter country code ("US") into its flag emoji. */
-const countryFlag = (iso: string) =>
-  iso
-    .toUpperCase()
-    .replace(/[A-Z]/g, (ch) => String.fromCodePoint(127397 + ch.charCodeAt(0)));
+const defaultDial = `+${countries.find((c) => c.iso === defaultIso)?.dial ?? 1}`;
 
 const INITIAL: LeadInput = {
   fname: "",
@@ -65,6 +60,9 @@ const HIDDEN_FIELDS: Array<keyof LeadInput> = [
   "utm_term",
   "utm_content",
   "referrer",
+  // The dial code is picked with the CountryPicker button (not a form
+  // control), so it is submitted via this hidden input.
+  "phone_country",
 ];
 
 export default function LeadForm({ source, className }: LeadFormProps) {
@@ -140,10 +138,10 @@ export default function LeadForm({ source, className }: LeadFormProps) {
     const CACHE_KEY = "cevsterflax:country-iso";
 
     const applyIso = (iso: string) => {
-      const entry = form.phone.codes.find((c) => c.iso === iso.toUpperCase());
+      const entry = countries.find((c) => c.iso === iso.toUpperCase());
       if (!entry) return false;
       setSelectedIso(entry.iso);
-      setValues((v) => ({ ...v, phone_country: entry.dial }));
+      setValues((v) => ({ ...v, phone_country: `+${entry.dial}` }));
       return true;
     };
 
@@ -315,35 +313,14 @@ export default function LeadForm({ source, className }: LeadFormProps) {
           {form.fields.fullphone.label}
         </label>
         <div className="flex gap-2">
-          <div
-            className={cn(
-              "flex items-center rounded-control border bg-base/60 px-2 transition-colors focus-within:border-brand",
-              errors.fullphone ? "border-danger/70" : "border-line",
-            )}
-          >
-            <label htmlFor="lead-phone-country" className="sr-only">
-              {form.phone.countryLabel}
-            </label>
-            <select
-              id="lead-phone-country"
-              name="phone_country"
-              aria-label={form.phone.countryLabel}
-              value={selectedIso}
-              onChange={(e) => {
-                const iso = e.target.value;
-                setSelectedIso(iso);
-                const entry = form.phone.codes.find((c) => c.iso === iso);
-                if (entry) setField("phone_country", entry.dial);
-              }}
-              className="h-12 w-[6.5rem] bg-transparent text-body text-ink focus:outline-none"
-            >
-              {form.phone.codes.map((c) => (
-                <option key={c.iso} value={c.iso} className="bg-surface text-ink">
-                  {countryFlag(c.iso)} {c.dial}
-                </option>
-              ))}
-            </select>
-          </div>
+          <CountryPicker
+            iso={selectedIso}
+            invalid={Boolean(errors.fullphone)}
+            onSelect={(c) => {
+              setSelectedIso(c.iso);
+              setField("phone_country", `+${c.dial}`);
+            }}
+          />
           <div
             className={cn(
               "flex flex-1 items-center rounded-control border bg-base/60 px-3.5 transition-colors focus-within:border-brand",

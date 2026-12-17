@@ -1,4 +1,5 @@
 import { form } from "./content";
+import { countries } from "./countries";
 
 /**
  * Dependency-free validation for the lead form.
@@ -88,7 +89,7 @@ export function coerceLead(body: unknown): LeadPayload {
     fullphone: asString(o.fullphone).trim(),
     phone_country:
       asString(o.phone_country) ||
-      (form.phone.codes.find((c) => c.iso === form.phone.defaultIso)?.dial ?? "+1"),
+      `+${countries.find((c) => c.iso === form.phone.defaultIso)?.dial ?? 1}`,
     language: asString(o.language),
     only_countries: asString(o.only_countries),
     subid: asString(o.subid),
